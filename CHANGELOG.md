@@ -83,6 +83,8 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/).
   35,7 °C. Tabela sada nosi jedinicu po redu, jer nije sve u procentima.
 
 ### Izmenjeno
+- Meni na naslovnoj postepeno nestaje dok se skroluje nadole i vraća se
+  čim se krene nagore; na vrhu strane je uvek vidljiv.
 - Sve strane koriste iste fontove kao nova naslovna (Fraunces za naslove,
   Schibsted Grotesk za tekst) i isto tamnozeleno zaglavlje.
 - **Analiza 2, drugi korak dorade.**

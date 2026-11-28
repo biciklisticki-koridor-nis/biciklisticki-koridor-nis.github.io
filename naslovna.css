@@ -85,6 +85,10 @@
   transition: background .3s var(--nk-ease);
 }
 .nk-nav.is-scrolled .nk-nav-pill { background: rgba(16, 56, 43, .88); }
+.nk-nav { transition: opacity .45s var(--nk-ease), transform .45s var(--nk-ease), visibility 0s linear 0s; }
+.nk-nav.is-hidden { opacity: 0; transform: translate(-50%, -16px); visibility: hidden; pointer-events: none;
+  transition: opacity .45s var(--nk-ease), transform .45s var(--nk-ease), visibility 0s linear .45s; }
+.nk-nav.is-hidden:focus-within { opacity: 1; transform: translateX(-50%); visibility: visible; pointer-events: auto; }
 .nk-nav-links { display: flex; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
 .nk-nav-right { justify-content: flex-end; }
 .nk-nav-links a { color: rgba(255, 255, 255, .86); text-decoration: none; font-size: .84rem; }
@@ -303,6 +307,8 @@
   .nk-slide img, .nk-slide.is-active img { transform: none; filter: none; }
   .nk-anim .reveal, .nk-anim .reveal.in { opacity: 1; transform: none; filter: none; transition: none; }
   .nk-hero-progress button.is-active::after { animation: none; width: 100%; }
+  .nk-nav { transition: opacity .2s; }
+  .nk-nav.is-hidden { transform: translateX(-50%); transition: opacity .2s, visibility 0s linear .2s; }
   .nk .nk-track { scroll-behavior: auto; }
 }
 

@@ -50,8 +50,22 @@
   // ---------- navigacija ----------
   const nav = document.getElementById("nk-nav");
   const hero = document.querySelector(".nk-hero");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > hero.offsetHeight - 90);
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // Meni nestaje dok se skroluje nadole, a vraća se čim se krene nagore
+  // ili se stigne blizu vrha strane.
+  let lastY = window.scrollY, ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = Math.max(0, window.scrollY);
+    nav.classList.toggle("is-scrolled", y > hero.offsetHeight - 90);
+    const dy = y - lastY;
+    if (Math.abs(dy) < 6) return;          // sitni trzaji (npr. iOS odskok) ne menjaju stanje
+    const menuOpen = !document.getElementById("nk-menu").hidden;
+    nav.classList.toggle("is-hidden", dy > 0 && y > 80 && !menuOpen);
+    lastY = y;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
   onScroll();
 
   const menuBtn = document.getElementById("nk-menu-btn");
