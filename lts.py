@@ -75,6 +75,7 @@ ISLAND_R_M = 15.0
 DIVIDED_R_M = 40.0              # dva jednosmerna kolovoza istog imena = bulevar
 URBAN_KMH = 50                  # ZOBS: u naselju 50 km/h kad znak ne kaže drugo
 STAIRS_R_M = 15.0
+KRAK_TEREN_M = 10.0     # terenska tačka „pripada" ulazu ako je ovoliko blizu kraka
 PREKID_R_M = 25.0
 CUTOFF_M = max(CATCH_RADII) * DETOUR_SENS + SNAP_M
 BLOCK_MAX_M = 600.0             # duži potezi nisu „jedna intervencija"
@@ -292,7 +293,7 @@ def lts_mixed(v, n, low):
 
 
 def classify(tags, n_total, divided, speed_bump=0, low_residential=True,
-             footways=True):
+             footways=True, zona30=False):
     """(LTS ili None, pravilo). None = nije deo mreže za bicikl.
 
     speed_bump se koristi samo za osetljivost: stvarna brzina na bulevarima
@@ -336,6 +337,8 @@ def classify(tags, n_total, divided, speed_bump=0, low_residential=True,
     if hw in ("primary", "secondary", "tertiary", "trunk", "primary_link",
               "secondary_link", "tertiary_link", "trunk_link"):
         v += speed_bump
+    if zona30 and hw == "residential":
+        v = min(v, 30)
     low = hw in LOW_VOLUME or tags.get("lane_markings") == "no"
     if not low_residential and hw == "residential" and tags.get("lane_markings") != "no":
         low = False
@@ -352,6 +355,21 @@ def classify(tags, n_total, divided, speed_bump=0, low_residential=True,
     return lts, rule
 
 
+def poreklo(lts, rule, tags, v, n, v_src, n_src):
+    """Od čega zavisi ocena ulice: 0 staza ili zona bez automobila,
+    1 brzina i trake iz OSM-a, 2 brzina ili trake pretpostavljeni,
+    3 ocena zavisi od pretpostavke o malom protoku."""
+    if lts is None:
+        return None
+    if not rule.startswith(("T4: ", "T3")) or "zona" in rule:
+        return 3 if "BikeOttawa" in rule else 0
+    hw = tags.get("highway")
+    low = hw in LOW_VOLUME or tags.get("lane_markings") == "no"
+    if low and rule.startswith("T4: ") and lts_mixed(v, n, True) != lts_mixed(v, n, False):
+        return 3
+    return 2 if "pretpostavka" in (v_src, n_src) else 1
+
+
 def crossing_lts(v, n, island):
     band = next(i for i, b in enumerate(T6_BANDS) if v <= b)
     col = 0 if n <= 3 else (1 if n <= 5 else 2)
@@ -364,7 +382,7 @@ class Net:
     pass
 
 
-def build_net(osm, speed_bump=0, low_residential=True, footways=True):
+def build_net(osm, speed_bump=0, low_residential=True, footways=True, zona30=False):
     """Graf nad SVIM temenima puteva (ne samo raskrsnicama), da se stanovnik
     može prikačiti za ulicu i usred dugog bloka."""
     ways = osm["ways"]
@@ -388,7 +406,7 @@ def build_net(osm, speed_bump=0, low_residential=True, footways=True):
         n_own, n_src = lanes_of(t)
         dv = w["id"] in divided
         n_total = n_own + divided[w["id"]] if dv else n_own
-        lts, rule = classify(t, n_total, dv, speed_bump, low_residential, footways)
+        lts, rule = classify(t, n_total, dv, speed_bump, low_residential, footways, zona30)
         v, v_src = speed_kmh(t)
         if t.get("highway") in ("primary", "secondary", "tertiary", "trunk",
                                 "primary_link", "secondary_link",
@@ -403,6 +421,7 @@ def build_net(osm, speed_bump=0, low_residential=True, footways=True):
             "hw": t.get("highway"), "name": latin(t.get("name")),
             "v": v, "v_src": v_src, "n": n_total, "n_src": n_src,
             "divided": dv, "elevated": elevated, "id": w["id"],
+            "izvor": poreklo(lts, rule, t, v, n_total, v_src, n_src),
         })
         pts = P[w["id"]]
         prev = None
@@ -973,7 +992,7 @@ def axis_layer(net, axis, axis_samples, osm):
 
 # ---------- pristupi ----------
 
-def access_layer(net, axis, krakovi, stepenice, prekidi, deonica_at):
+def access_layer(net, axis, krakovi, stepenice, prekidi, deonica_at, teren):
     """32 mapirana kraka: na kakvu ulicu izlaze i šta je na samom ulazu."""
     ap = [planar_xy(c[0], c[1]) for c in axis]
     ax_grid = Grid(50.0)
@@ -1024,6 +1043,7 @@ def access_layer(net, axis, krakovi, stepenice, prekidi, deonica_at):
             "prekid": any(math.hypot(outer[0] - q[0], outer[1] - q[1]) <= PREKID_R_M
                           for q in pk_pts),
         }
+        rec["fizicki"] = fizicki_ulaz([planar_xy(x[0], x[1]) for x in c], teren)
         # koordinate za mapu
         idx = 0 if outer is e0 else -1
         rec["lon"], rec["lat"] = round(c[idx][0], 6), round(c[idx][1], 6)
@@ -1037,6 +1057,35 @@ def access_layer(net, axis, krakovi, stepenice, prekidi, deonica_at):
                         "pravilo": "nema ulice na 25 m — izlaz na stazu"})
         out.append(rec)
     out.sort(key=lambda r: (r["km"] is None, r["km"]))
+    return out
+
+
+def fizicki_ulaz(line, teren):
+    """Šta je prvo terensko mapiranje zabeležilo na 15 m od kraka."""
+    def near(p, r=KRAK_TEREN_M):
+        return any(seg_dist(p, a, b) <= r for a, b in zip(line, line[1:]))
+    out = {"stepenica": 0, "rampe": [], "prekida": 0, "stanje": [], "svetiljki": 0}
+    for kind, p, props in teren["tacke"]:
+        if not near(p):
+            continue
+        if kind == "stepenice":
+            out["stepenica"] += 1
+        elif kind == "rampe":
+            out["rampe"].append((props.get("name") or "rampa").strip().lower())
+        elif kind == "prekidi":
+            out["prekida"] += 1
+        elif kind == "stanja" and props.get("stanje") in ("loše", "deponija"):
+            out["stanje"].append(props["stanje"])
+        elif kind == "osvetljenje":
+            out["svetiljki"] += 1
+    # podloga: staza iz mapiranja koja pokriva najveći deo kraka
+    pod = Counter()
+    for p in line:
+        for podloga, sl in teren["staze"]:
+            if any(seg_dist(p, a, b) <= 8 for a, b in zip(sl, sl[1:])):
+                pod[podloga] += 1
+                break
+    out["podloga"] = pod.most_common(1)[0][0] if pod and sum(pod.values()) >= len(line) / 2 else None
     return out
 
 
@@ -1071,6 +1120,8 @@ def connectivity(cells, d_all, d_k, radius, detour):
 def inputs_hash(osm_stamp):
     h = hashlib.sha1()
     for f in (MREZA_FILE, DEONICE_FILE, STEPENICE_FILE, PREKIDI_FILE, __file__,
+              *(os.path.join(ROOT, "data", x + ".geojson")
+                for x in ("rampe", "stanja", "osvetljenje", "staze")),
               os.path.join(ROOT, "lts_osm.py"), os.path.join(ROOT, "koridor.py"),
               os.path.join(ROOT, "latinica.py")):
         with open(f, "rb") as fh:
@@ -1109,6 +1160,17 @@ def main():
         stepenice = json.load(f)["features"]
     with open(PREKIDI_FILE) as f:
         prekidi = json.load(f)["features"]
+    teren = {"tacke": [], "staze": []}
+    for kind in ("stepenice", "rampe", "prekidi", "stanja", "osvetljenje"):
+        with open(os.path.join(ROOT, "data", kind + ".geojson")) as f:
+            for ft in json.load(f)["features"]:
+                if ft["geometry"]["type"] == "Point":
+                    teren["tacke"].append((kind, planar_xy(*ft["geometry"]["coordinates"][:2]),
+                                           ft["properties"]))
+    with open(os.path.join(ROOT, "data", "staze.geojson")) as f:
+        for ft in json.load(f)["features"]:
+            teren["staze"].append((ft["properties"].get("podloga"),
+                                   [planar_xy(x[0], x[1]) for x in ft["geometry"]["coordinates"]]))
 
     print("  Gradim graf i klasifikujem ulice...", flush=True)
     net = build_net(osm)
@@ -1130,7 +1192,7 @@ def main():
     NN = len(net.xy)
     popv = np.array([c[2] for c in cells])
     osa = axis_layer(net, axis, axis_samples, osm)
-    pristupi = access_layer(net, axis, krakovi, stepenice, prekidi, deonica_at)
+    pristupi = access_layer(net, axis, krakovi, stepenice, prekidi, deonica_at, teren)
 
     # --- povezanost ---
     # Jednosmerne ulice se poštuju: ćelija je povezana tek ako i put od kuće do
@@ -1232,6 +1294,8 @@ def main():
     # ograničenja ne zavise od klasifikacije.
     for name, kw in (("brzina_plus_10", {"speed_bump": 10}),
                      ("stambene_kao_lts3", {"low_residential": False}),
+                     # konzervativni scenario: obe nesigurnosti podataka nepovoljno
+                     ("konzervativni", {"speed_bump": 10, "low_residential": False}),
                      ("bez_pesackih_staza", {"footways": False})):
         alt = build_net(osm, **kw)
         assert alt.node_ix == net.node_ix
@@ -1248,6 +1312,14 @@ def main():
         sens[name] = pct(conn2(popv, dall_alt, cells_of(ra), CATCH_M, DETOUR))
     r0 = route(net, 2, split_by_k[2], sources, pairs_by_k[2], dirs=(0,))
     ra0 = route(net, None, {}, sources, pairs_by_k[None], dirs=(0,))
+    smer_ok = np.isfinite(cells_of(r0)[0])
+    # Sistemska mera za decu: sve stambene ulice kao zona 30 (LTS 1 po tabeli 4).
+    alt = build_net(osm, zona30=True)
+    assert alt.node_ix == net.node_ix
+    sp_alt = build_split(alt, 1)
+    ra = route(alt, 1, sp_alt, sources, snap_pairs(alt, cells, 1, sp_alt,
+                                                   barrier_grid_for(alt, osm, 1)))
+    sens["zona30_lts1"] = pct(conn2(popv, dall, cells_of(ra), CATCH_M, DETOUR))
     sens["jednosmerne_ignorisane"] = pct(conn2(popv, cells_of(ra0), cells_of(r0),
                                                CATCH_M, DETOUR))
     sens["jednosmernih_kolovoza"] = sum(
@@ -1257,199 +1329,244 @@ def main():
     print(f"    osetljivost: {sens}")
 
     # --- barijere (k=2) ---
-    print("  Rangiram barijere...", flush=True)
-    base_tot, base_ok = conn2(popv, dall, cells_of(res[2]), CATCH_M, DETOUR)
-    split2 = split_by_k[2]
-    pairs2 = pairs_by_k[2]
-    D2 = {dr: res[2][dr]["dist"] for dr in DIRS}
-    L2 = {dr: res[2][dr]["lab"] for dr in DIRS}
-    A2 = {dr: dist_array(D2[dr], NN) for dr in DIRS}
-    pst2 = pair_states(pairs2, split2, NN)
-    dist_any = {}
-    for dr in DIRS:
-        for st, dv in res[None][dr]["dist"].items():
-            if dv < dist_any.get(st, math.inf):
-                dist_any[st] = dv
+    # Za opis mesta: najbliža druga imenovana ulica (ukrštanje ili okolina).
+    name_grid = Grid(60.0)
+    for (u_, v_, _l, wi) in net.edges:
+        nm = net.winfo[wi]["name"]
+        if nm and net.winfo[wi]["hw"] in CROSSABLE:
+            a_, b_ = net.xy[u_], net.xy[v_]
+            m_ = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+            name_grid.add_point(m_, (m_, nm))
 
-    def node_reached(u, both=False):
-        hit = [any(st in D2[dr] for st in states_of(split2, u)) for dr in DIRS]
-        return all(hit) if both else any(hit)
+    def nearest_other_street(p, own):
+        for r in (60.0, 150.0, 300.0):
+            best, bd = None, math.inf
+            for q, nm in name_grid.near(p, r):
+                d = math.hypot(q[0] - p[0], q[1] - p[1])
+                if nm != own and d < bd and d <= r:
+                    best, bd = nm, d
+            if best:
+                return best
+        return None
 
-    def node_d_all(u):
-        return dist_any.get(u * 8, math.inf)
+    def mera_potez(w, k):
+        # Tabela 4: do 3 trake na 30 km/h je LTS 2, a LTS 1 samo uz mali
+        # protok (stambena ulica); šire ulice ostaju LTS 3 bez obzira na brzinu.
+        if (w["n"] or 2) >= 4:
+            return "odvojena staza"
+        if k >= 2 or w["hw"] in LOW_VOLUME:
+            return "smirivanje na 30 km/h"
+        return "odvojena staza"
 
-    cands = []
-    # a) prelazi bez semafora koji seku mrežu niskog stresa
-    for u, (nsec, smap, _) in split2.items():
-        if node_d_all(u) > CATCH_M + 500:
-            continue
-        secs_ok = {s for ei, s in smap.items() if s != -1 and net.lts[ei] is not None
-                   and net.lts[ei] <= 2}
-        if len(secs_ok) < 2 or not node_reached(u):
-            continue
-        cands.append(("prelaz", u))
-    # b) potezi ulice iznad LTS 2 na ivici ostrva niskog stresa
-    junction = {u for u, c in net.deg_all.items() if c != 2}
-    seen_e = set()
-    for ei, (u, v, L, wi) in enumerate(net.edges):
-        if ei in seen_e or net.lts[ei] is None or net.lts[ei] <= 2:
-            continue
-        key = net.winfo[wi]["key"]
-        block = [ei]
-        seen_e.add(ei)
-        for start in (u, v):
-            cur, prev_e = start, ei
-            while cur not in junction:
-                nxt = [(e2, o) for e2, o, _ in net.adj[cur]
-                       if e2 != prev_e and net.winfo[net.edges[e2][3]]["key"] == key
-                       and net.lts[e2] is not None and net.lts[e2] > 2]
-                if len(nxt) != 1:
-                    break
-                e2, o = nxt[0]
-                if e2 in seen_e:
-                    break
-                seen_e.add(e2)
-                block.append(e2)
-                prev_e, cur = e2, o
-        length = sum(net.edges[e][2] for e in block)
-        if length > BLOCK_MAX_M:
-            continue
-        ends = set()
-        for e in block:
-            ends.update(net.edges[e][:2])
-        if not any(node_reached(n) for n in ends):
-            continue
-        if all(node_reached(n, both=True) for n in ends):
-            continue
-        if min(node_d_all(n) for n in ends) > CATCH_M:
-            continue
-        cands.append(("potez", block))
-    print(f"    kandidata: {sum(1 for c in cands if c[0] == 'prelaz')} prelaza, "
-          f"{sum(1 for c in cands if c[0] == 'potez')} poteza")
-
-    def evaluate(changes_cross, changes_block):
-        """Inkrementalno, u oba smera: primeni intervencije, izmeri, vrati."""
-        unsplit = set(changes_cross)
-        sp = {u: v for u, v in split2.items() if u not in unsplit}
-        override = {}
-        for blk in changes_block:
-            for e in blk:
-                override[e] = 2
-        pst = pair_states(pairs2, split2, NN, unsplit) if unsplit else pst2
-        dc = {}
-        undo = []
+    def rank_barriers(k):
+        print(f"  Rangiram barijere (LTS {k})...", flush=True)
+        base_tot, base_ok = conn2(popv, dall, cells_of(res[k]), CATCH_M, DETOUR)
+        split2 = split_by_k[k]
+        pairs2 = pairs_by_k[k]
+        D2 = {dr: res[k][dr]["dist"] for dr in DIRS}
+        L2 = {dr: res[k][dr]["lab"] for dr in DIRS}
+        A2 = {dr: dist_array(D2[dr], NN) for dr in DIRS}
+        pst2 = pair_states(pairs2, split2, NN)
+        dist_any = {}
         for dr in DIRS:
-            dist2, lab2, darr2 = D2[dr], L2[dr], A2[dr]
-            changed = {}
-            heap = []
-            for u in changes_cross:
-                sts = [st for st in states_of(split2, u) if st in dist2]
-                if not sts:
-                    continue
-                # spojeni čvor koristi stanje sektora 0, sa najboljim
-                # rastojanjem svih sektora
-                stb = min(sts, key=lambda x: dist2[x])
-                d0, lb = dist2[stb], lab2[stb]
-                st0 = u * 8
-                if st0 not in changed:
-                    changed[st0] = (dist2.get(st0), lab2.get(st0))
-                dist2[st0] = d0
-                lab2[st0] = lb
-                heap.append((d0, st0, lb))
+            for st, dv in res[None][dr]["dist"].items():
+                if dv < dist_any.get(st, math.inf):
+                    dist_any[st] = dv
+
+        def node_reached(u, both=False):
+            hit = [any(st in D2[dr] for st in states_of(split2, u)) for dr in DIRS]
+            return all(hit) if both else any(hit)
+
+        def node_d_all(u):
+            return dist_any.get(u * 8, math.inf)
+
+        cands = []
+        # a) prelazi bez semafora koji seku mrežu niskog stresa
+        for u, (nsec, smap, _) in split2.items():
+            if node_d_all(u) > CATCH_M + 500:
+                continue
+            secs_ok = {s for ei, s in smap.items() if s != -1 and net.lts[ei] is not None
+                       and net.lts[ei] <= k}
+            if len(secs_ok) < 2 or not node_reached(u):
+                continue
+            cands.append(("prelaz", u))
+        # b) potezi ulice iznad LTS 2 na ivici ostrva niskog stresa
+        junction = {u for u, c in net.deg_all.items() if c != 2}
+        seen_e = set()
+        for ei, (u, v, L, wi) in enumerate(net.edges):
+            if ei in seen_e or net.lts[ei] is None or net.lts[ei] <= k:
+                continue
+            key = net.winfo[wi]["key"]
+            block = [ei]
+            seen_e.add(ei)
+            for start in (u, v):
+                cur, prev_e = start, ei
+                while cur not in junction:
+                    nxt = [(e2, o) for e2, o, _ in net.adj[cur]
+                           if e2 != prev_e and net.winfo[net.edges[e2][3]]["key"] == key
+                           and net.lts[e2] is not None and net.lts[e2] > k]
+                    if len(nxt) != 1:
+                        break
+                    e2, o = nxt[0]
+                    if e2 in seen_e:
+                        break
+                    seen_e.add(e2)
+                    block.append(e2)
+                    prev_e, cur = e2, o
+            length = sum(net.edges[e][2] for e in block)
+            if length > BLOCK_MAX_M:
+                continue
+            ends = set()
+            for e in block:
+                ends.update(net.edges[e][:2])
+            if not any(node_reached(n) for n in ends):
+                continue
+            if all(node_reached(n, both=True) for n in ends):
+                continue
+            if min(node_d_all(n) for n in ends) > CATCH_M:
+                continue
+            cands.append(("potez", block))
+        print(f"    kandidata: {sum(1 for c in cands if c[0] == 'prelaz')} prelaza, "
+              f"{sum(1 for c in cands if c[0] == 'potez')} poteza")
+
+        def evaluate(changes_cross, changes_block):
+            """Inkrementalno, u oba smera: primeni intervencije, izmeri, vrati."""
+            unsplit = set(changes_cross)
+            sp = {u: v for u, v in split2.items() if u not in unsplit}
+            override = {}
             for blk in changes_block:
                 for e in blk:
-                    for n in net.edges[e][:2]:
-                        for st in states_of(sp, n):
-                            if st in dist2:
-                                heap.append((dist2[st], st, lab2[st]))
-            heapq.heapify(heap)
-            propagate(net, 2, sp, dist2, lab2, heap, override, changed, direction=dr)
-            for st in changed:
-                darr2[st] = dist2[st]
-            dc[dr] = cell_dist_arr(pairs2, pst, darr2, ncell)
-            undo.append((dist2, lab2, darr2, changed))
-        _, ok = conn2(popv, dall, dc, CATCH_M, DETOUR)
-        for dist2, lab2, darr2, changed in undo:
-            for st, (dv, lv) in changed.items():
-                if dv is None:
-                    dist2.pop(st, None)
-                    lab2.pop(st, None)
-                    darr2[st] = math.inf
-                else:
-                    dist2[st] = dv
-                    lab2[st] = lv
-                    darr2[st] = dv
-        return ok - base_ok
+                    override[e] = k
+            pst = pair_states(pairs2, split2, NN, unsplit) if unsplit else pst2
+            dc = {}
+            undo = []
+            for dr in DIRS:
+                dist2, lab2, darr2 = D2[dr], L2[dr], A2[dr]
+                changed = {}
+                heap = []
+                for u in changes_cross:
+                    sts = [st for st in states_of(split2, u) if st in dist2]
+                    if not sts:
+                        continue
+                    # spojeni čvor koristi stanje sektora 0, sa najboljim
+                    # rastojanjem svih sektora
+                    stb = min(sts, key=lambda x: dist2[x])
+                    d0, lb = dist2[stb], lab2[stb]
+                    st0 = u * 8
+                    if st0 not in changed:
+                        changed[st0] = (dist2.get(st0), lab2.get(st0))
+                    dist2[st0] = d0
+                    lab2[st0] = lb
+                    heap.append((d0, st0, lb))
+                for blk in changes_block:
+                    for e in blk:
+                        for n in net.edges[e][:2]:
+                            for st in states_of(sp, n):
+                                if st in dist2:
+                                    heap.append((dist2[st], st, lab2[st]))
+                heapq.heapify(heap)
+                propagate(net, k, sp, dist2, lab2, heap, override, changed, direction=dr)
+                for st in changed:
+                    darr2[st] = dist2[st]
+                dc[dr] = cell_dist_arr(pairs2, pst, darr2, ncell)
+                undo.append((dist2, lab2, darr2, changed))
+            _, ok = conn2(popv, dall, dc, CATCH_M, DETOUR)
+            for dist2, lab2, darr2, changed in undo:
+                for st, (dv, lv) in changed.items():
+                    if dv is None:
+                        dist2.pop(st, None)
+                        lab2.pop(st, None)
+                        darr2[st] = math.inf
+                    else:
+                        dist2[st] = dv
+                        lab2[st] = lv
+                        darr2[st] = dv
+            return ok - base_ok
 
-    t0 = time.time()
-    scored = []
-    for kind, obj in cands:
-        gain = evaluate([obj], []) if kind == "prelaz" else evaluate([], [obj])
-        if gain > 0.5:
-            scored.append((gain, kind, obj))
-    scored.sort(key=lambda x: -x[0])
-    print(f"    ocenjeno za {time.time() - t0:.0f} s, {len(scored)} sa dobitkom")
+        t0 = time.time()
+        scored = []
+        for kind, obj in cands:
+            gain = evaluate([obj], []) if kind == "prelaz" else evaluate([], [obj])
+            if gain > 0.5:
+                scored.append((gain, kind, obj))
+        scored.sort(key=lambda x: -x[0])
+        print(f"    ocenjeno za {time.time() - t0:.0f} s, {len(scored)} sa dobitkom")
 
-    def describe(kind, obj):
-        if kind == "prelaz":
-            u = obj
-            through = [t for t in net.cross[u] if t[1] > 2]
-            key, lx, eis = max(through, key=lambda t: t[1])
-            w = net.winfo[net.edges[eis[0]][3]]
-            names = sorted({net.winfo[net.edges[ei][3]]["name"] for ei, _, _ in net.adj[u]
-                            if net.winfo[net.edges[ei][3]]["name"]
-                            and net.winfo[net.edges[ei][3]]["key"] != key})
-            return {"tip": "prelaz", "ulica": w["name"], "preko": names[:3],
-                    "lts": lx, "kmh": w["v"], "kmh_izvor": w["v_src"],
-                    "trake": w["n"], "bulevar": w["divided"], "_p": net.xy[u],
-                    "mera": "semafor ili ostrvo za prelaz"}
-        blk = obj
-        w = net.winfo[net.edges[blk[0]][3]]
-        length = sum(net.edges[e][2] for e in blk)
-        mid = net.xy[net.edges[blk[len(blk) // 2]][0]]
-        return {"tip": "potez", "ulica": w["name"], "hw": w["hw"],
-                "duzina_m": round(length),
-                "lts": max(net.lts[e] for e in blk), "kmh": w["v"],
-                "kmh_izvor": w["v_src"], "trake": w["n"], "trake_izvor": w["n_src"],
-                "pravilo": w["rule"], "_p": mid,
-                "mera": "odvojena staza ili smirivanje do LTS 2"}
+        def describe(kind, obj):
+            if kind == "prelaz":
+                u = obj
+                through = [t for t in net.cross[u] if t[1] > k]
+                key, lx, eis = max(through, key=lambda t: t[1])
+                w = net.winfo[net.edges[eis[0]][3]]
+                names = sorted({net.winfo[net.edges[ei][3]]["name"] for ei, _, _ in net.adj[u]
+                                if net.winfo[net.edges[ei][3]]["name"]
+                                and net.winfo[net.edges[ei][3]]["key"] != key})
+                return {"tip": "prelaz", "ulica": w["name"], "preko": names[:3],
+                        "lts": lx, "kmh": w["v"], "kmh_izvor": w["v_src"],
+                        "trake": w["n"], "bulevar": w["divided"], "_p": net.xy[u],
+                        "mera": "semafor ili ostrvo za prelaz" if k >= 2 else "semafor"}
+            blk = obj
+            w = net.winfo[net.edges[blk[0]][3]]
+            length = sum(net.edges[e][2] for e in blk)
+            mid = net.xy[net.edges[blk[len(blk) // 2]][0]]
+            return {"tip": "potez", "ulica": w["name"], "hw": w["hw"],
+                    "duzina_m": round(length),
+                    "lts": max(net.lts[e] for e in blk), "kmh": w["v"],
+                    "kmh_izvor": w["v_src"], "trake": w["n"], "trake_izvor": w["n_src"],
+                    "pravilo": w["rule"], "_p": mid,
+                    "mera": mera_potez(w, k)}
 
-    def to_lonlat(p):
-        from koridor import M_PER_DEG_LAT, M_PER_DEG_LON
-        return round(p[0] / M_PER_DEG_LON, 6), round(p[1] / M_PER_DEG_LAT, 6)
+        def to_lonlat(p):
+            from koridor import M_PER_DEG_LAT, M_PER_DEG_LON
+            return round(p[0] / M_PER_DEG_LON, 6), round(p[1] / M_PER_DEG_LAT, 6)
 
-    # Pohlepno: svaka sledeća stavka je ona koja uz već izabrane dodaje
-    # najviše. Pojedinačni dobici se ne sabiraju — dve susedne mere često
-    # rešavaju istu prepreku — pa lista sa sopstvenim dobicima ne bi imala zbir.
-    barijere = []
-    chosen_cross, chosen_block = [], []
-    current = 0.0
-    pool = list(scored)
-    for _ in range(TOP_BARIJERE):
-        best = None
-        for item in pool:
+        # Pohlepno: svaka sledeća stavka je ona koja uz već izabrane dodaje
+        # najviše. Pojedinačni dobici se ne sabiraju — dve susedne mere često
+        # rešavaju istu prepreku — pa lista sa sopstvenim dobicima ne bi imala zbir.
+        barijere = []
+        chosen_cross, chosen_block = [], []
+        current = 0.0
+        pool = list(scored)
+        for _ in range(TOP_BARIJERE):
+            best = None
+            for item in pool:
+                g, kind, obj = item
+                cc = chosen_cross + ([obj] if kind == "prelaz" else [])
+                cb = chosen_block + ([obj] if kind == "potez" else [])
+                marg = evaluate(cc, cb) - current
+                if best is None or marg > best[0]:
+                    best = (marg, item)
+            if best is None or best[0] < 50:      # ispod 50 ljudi nije prioritet
+                break
+            marg, item = best
+            pool.remove(item)
             g, kind, obj = item
-            cc = chosen_cross + ([obj] if kind == "prelaz" else [])
-            cb = chosen_block + ([obj] if kind == "potez" else [])
-            marg = evaluate(cc, cb) - current
-            if best is None or marg > best[0]:
-                best = (marg, item)
-        if best is None or best[0] < 50:      # ispod 50 ljudi nije prioritet
-            break
-        marg, item = best
-        pool.remove(item)
-        g, kind, obj = item
-        (chosen_cross if kind == "prelaz" else chosen_block).append(obj)
-        current += marg
-        d = describe(kind, obj)
-        d["lon"], d["lat"] = to_lonlat(d.pop("_p"))
-        d["prikljucuje"] = round(marg)
-        d["sam_prikljucuje"] = round(g)
-        d["deonica"] = deonica_at(planar_xy(d["lon"], d["lat"]))["deonica"]
-        barijere.append(d)
-    combined = current
-    print(f"    top {len(barijere)}: zajedno +{combined:.0f} stanovnika "
-          f"({100 * base_ok / base_tot:.1f} → {100 * (base_ok + combined) / base_tot:.1f} %)")
+            (chosen_cross if kind == "prelaz" else chosen_block).append(obj)
+            prev = current
+            current += marg
+            d = describe(kind, obj)
+            d["lon"], d["lat"] = to_lonlat(d.pop("_p"))
+            # zaokružuje se zbir, ne red, pa se redovi sabiraju u ukupno
+            d["prikljucuje"] = round(current) - round(prev)
+            d["sam_prikljucuje"] = round(g)
+            da = deonica_at(planar_xy(d["lon"], d["lat"]))
+            d["deonica"] = da["deonica"]
+            d["km"] = round(da["km"], 2)
+            d["kod"] = nearest_other_street(planar_xy(d["lon"], d["lat"]), d["ulica"])
+            barijere.append(d)
+        combined = current
+        print(f"    top {len(barijere)}: zajedno +{combined:.0f} stanovnika "
+              f"({100 * base_ok / base_tot:.1f} → {100 * (base_ok + combined) / base_tot:.1f} %)")
+        return {"base_tot": base_tot, "base_ok": base_ok, "split": split2, "pairs": pairs2,
+                "D": D2, "dist_any": dist_any, "barijere": barijere,
+                "combined": combined, "scored": scored, "describe": describe,
+                "to_lonlat": to_lonlat}
+
+    rb = rank_barriers(2)
+    base_tot, base_ok = rb["base_tot"], rb["base_ok"]
+    split2, pairs2, D2, dist_any = rb["split"], rb["pairs"], rb["D"], rb["dist_any"]
+    barijere, combined = rb["barijere"], rb["combined"]
+    rb1 = rank_barriers(1)
 
     # --- ostrva ---
     # Komponente mreže niskog stresa, bez smera: ostrvo je deo grada do koga se
@@ -1514,6 +1631,9 @@ def main():
     has_pair = np.zeros(ncell, dtype=bool)
     has_pair[pairs2["cell"]] = True
     bez_mreze = float(pop[unconn & ~reach_any & ~has_pair].sum())
+    island_mask = np.zeros(ncell, dtype=bool)
+    for cs in island_cells.values():
+        island_mask[cs] = True
     ostrva = []
     for r, pp in island_pop.most_common(6):
         cs = island_cells[r]
@@ -1546,12 +1666,12 @@ def main():
                 cls = "s"
             if cur and cls != cur_cls:
                 cur.append(coords[j])
-                lines.append([w["lts"], cur_cls, cur])
+                lines.append([w["lts"], cur_cls, cur, w["izvor"]])
                 cur = []
             cur.append(coords[j])
             cur_cls = cls
         if len(cur) >= 2:
-            lines.append([w["lts"], cur_cls, cur])
+            lines.append([w["lts"], cur_cls, cur, w["izvor"]])
     # Za mapu: Douglas–Peucker na 2 m, pa celobrojne razlike u 1e-5 stepena.
     # Pun zapis bi bio ~1 MB; ovako je nekoliko puta manji, a 1e-5 je ~1 m.
     def simplify(cs, tol=2.0):
@@ -1583,14 +1703,15 @@ def main():
         return out
 
     cls_ix = {"k": 0, "o": 1, "s": 2}
-    flat = [[lts_v, cls_ix[cls], enc(simplify(cs))] for lts_v, cls, cs in lines]
+    flat = [[lts_v, cls_ix[cls], enc(simplify(cs)), izv] for lts_v, cls, cs, izv in lines]
     lon0 = min(c[0] for c in cells)
     lat0 = min(c[1] for c in cells)
     step = 1 / 1200.0                    # WorldPop 3 lučne sekunde
     net_out = {
         "schema": LTS_SCHEMA,
         "kodiranje": "linije: [lts, klasa 0=ostrvo koridora 1=drugo ostrvo "
-                     "2=stres, razlike x/y u 1e-5°]; ćelije: [kol, red, st., "
+                     "2=stres, razlike x/y u 1e-5°, poreklo ocene 0=staza 1=OSM "
+                     "2=brzina/trake pretpostavljeni 3=mali protok pretpostavljen]; ćelije: [kol, red, st., "
                      "klasa 2=povezano 1=obilazak>25% 0=nedostižno]",
         "linije": flat,
         "celije_origin": [lon0, lat0, step],
@@ -1609,7 +1730,48 @@ def main():
         "povezano_lts2_posle_top": round(100 * (base_ok + combined) / base_tot, 1),
         "povezano_lts1_pct": next(r["lts1_pct"] for r in pov["radijusi"] if r["r_m"] == CATCH_M),
         "top_prikljucuje": round(combined),
+        "povezano_lts1_posle_top": round(100 * (rb1["base_ok"] + rb1["combined"])
+                                         / rb1["base_tot"], 1),
+        "top_prikljucuje_lts1": round(rb1["combined"]),
     }
+
+    poreklo_km = Counter()
+    for (u_, v_, L_, wi) in net.edges:
+        iz = net.winfo[wi]["izvor"]
+        if iz is not None and node_dall.get(u_, math.inf) <= CATCH_M:
+            poreklo_km[str(iz)] += L_ / 1000
+    poreklo_km = {k_: round(v_, 1) for k_, v_ in sorted(poreklo_km.items())}
+
+    # --- po deonici: zašto ostali ne stižu i šta bi tu najviše pomoglo ---
+    grupe_m = {
+        "obilazak": inside & reach_any & ~connected2,
+        "kontra_smeru": inside & ~reach_any & smer_ok & has_pair & ~island_mask,
+        "predug": inside & ~reach_any & has_pair & ~island_mask & ~smer_ok,
+        "ostrva": inside & island_mask,
+        "bez_ulice": inside & ~reach_any & ~has_pair,
+    }
+    mere_po_deonici = defaultdict(list)
+    for g, kind, obj in rb["scored"]:
+        dd = rb["describe"](kind, obj)
+        lon, lat = rb["to_lonlat"](dd.pop("_p"))
+        da = deonica_at(planar_xy(lon, lat))
+        mere_po_deonici[da["deonica"]].append({
+            "tip": kind, "ulica": dd["ulica"], "mera": dd["mera"],
+            "bulevar": dd.get("bulevar", False), "duzina_m": dd.get("duzina_m"),
+            "prikljucuje": round(g), "lon": lon, "lat": lat,
+            "kod": nearest_other_street(planar_xy(lon, lat), dd["ulica"])})
+    po_deonici_razlozi = []
+    for d in deon_order:
+        m = inside & (cell_lab == d)
+        tot = float(pop[m].sum())
+        if tot <= 0:
+            continue
+        row = {"deonica": d, "stanovnika": round(tot),
+               "lts2_pct": round(100 * float(pop[m & connected2].sum()) / tot, 1)}
+        for key, gm in grupe_m.items():
+            row[key + "_pct"] = round(100 * float(pop[m & gm].sum()) / tot, 1)
+        row["mere"] = sorted(mere_po_deonici.get(d, []), key=lambda x: -x["prikljucuje"])[:3]
+        po_deonici_razlozi.append(row)
 
     v_src = Counter(w["v_src"] for w in net.winfo
                     if w["lts"] is not None and w["hw"] in CROSSABLE)
@@ -1640,6 +1802,9 @@ def main():
         "pristupi": pristupi,
         "povezanost": pov,
         "barijere": barijere,
+        "barijere_lts1": rb1["barijere"],
+        "po_deonici_razlozi": po_deonici_razlozi,
+        "poreklo_km": poreklo_km,
         "ostrva": ostrva,
         "nedostizno": {
             "stanovnika": round(float(pop[inside & ~reach_any].sum())),
@@ -1649,6 +1814,9 @@ def main():
             # (CUTOFF_M) — obilazak veći od 2,3 puta
             "van_dometa": round(float(pop[inside & ~reach_any].sum())
                                 - sum(island_pop.values()) - bez_mreze),
+            # od toga: dostižno kad se smer zanemari, u granici pretrage
+            "samo_kontra_smeru": round(float(pop[inside & ~reach_any & smer_ok
+                                                  & has_pair & ~island_mask].sum())),
             "granica_pretrage_m": CUTOFF_M,
         },
         "ciljevi": ciljevi,

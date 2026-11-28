@@ -74,6 +74,36 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/).
   35,7 °C. Tabela sada nosi jedinicu po redu, jer nije sve u procentima.
 
 ### Izmenjeno
+- **Analiza 2, drugi korak dorade.**
+  - Mapa ima treći prikaz, „Poreklo podataka": za svaku ulicu da li ocena
+    dolazi iz OSM-a, iz pretpostavljene brzine ili broja traka, ili iz
+    pretpostavke o malom protoku. Ovo poslednje važi za 463 km od ~695 km
+    mreže do 2 km od keja.
+  - Nova tabela „Razlike po deonicama": udeo povezanih, raspodela razloga
+    zašto ostali ne stižu i tri mere sa najvećim sopstvenim efektom po
+    deonici. U Medoševcu 52,3 % stanovnika stiže mirnim ulicama samo u
+    kontra smeru.
+  - Ulazi: LTS ulice na izlazu odvojen je od fizičkog ulaza. Za svaki od 31
+    ulaza preklopljene su stepenice, prekidi, rampe, stanje, podloga i
+    osvetljenje iz prvog mapiranja (na 10 m od kraka). Od 19 ulaza na mirnu
+    ulicu, 11 ima stepenice ili prekid.
+  - Mere za decu (LTS 1), istim pohlepnim rangiranjem: devet mera podiže
+    povezanost sa 7,8 na samo 8,5 %. Nova osetljivost „zone 30 u stambenim
+    ulicama" daje 27,3 %.
+- **Analiza 2, dorada po recenziji.** Rezultat povezanosti se prikazuje kao
+  tri scenarija: konzervativni 10,9 % (stambene ulice LTS 3 i +10 km/h),
+  osnovni 39,7 % i labaviji kriterijum obilaska 47,9 %. Dodati su tabela
+  porekla podataka (preuzeto, pretpostavljeno, modelovano, terenski
+  provereno), opis računanja povezanosti, napomena da LTS 1 ne garantuje
+  bezbednost za decu i odeljak „Šta analiza ne obuhvata". Grupe nepovezanih
+  su sve izražene kao udeo svih stanovnika do 2 km, a „kontra smeru ili
+  obilazak veći od 2,3 puta" je podeljeno na 15,7 % i 1,9 %. Svaka mera ima
+  km, deonicu, najbližu ulicu i link na mapu; umesto „smiriti ili odvojiti"
+  predlaže se smirivanje na 30 km/h za ulice do 3 trake, a odvojena staza za
+  šire (po tabeli 4). Tvrdnja da su tri staze dovoljne bez nove gradnje je
+  sada hipoteza.
+- Instagram linkovi na glavnoj strani vode na novi nalog
+  [@nisavski_koridor](https://www.instagram.com/nisavski_koridor/).
 - Tekstovi na glavnoj strani, spisku analiza i analizama 2, 8, 9.1, 9.2 i 9.3
   su skraćeni (125 pasusa, oko 16 % kraće). Brojevi, linkovi i sadržaj su
   isti; izbačena su ponavljanja i umetnute rečenice. Usput je ispravljeno
@@ -84,6 +114,9 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/).
   novom modulu `latinica.py`, koji koristi i `lts.py`.
 
 ### Popravljeno
+- Analiza 2: dve mere za Bulevar Medijana imale su isti opis, a to su dva
+  prelaza na oko 1 km razmaka. Zbir kolone „priključuje" (6.435) nije se
+  slagao sa ukupnim (6.437) zbog zaokruživanja po redu.
 - `koridor.resample_line(coords, step_m)` je ignorisao `step_m` i uvek
   koristio 10 m. Niko ga do sada nije pozivao sa drugim korakom, pa se nijedan
   postojeći izlaz ne menja.
