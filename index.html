@@ -3,233 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nišavski biciklistički koridor — trenutno stanje na terenu</title>
-  <meta name="description" content="Mapiranje stanja keja Nišave kao osnova za uspostavljanje biciklističkog koridora od Medoševca do Niške Banje." />
+  <title>Nišavski biciklistički koridor</title>
+  <meta name="description" content="Inicijativa zajednice za biciklistički koridor duž keja Nišave, od Medoševca do Niške Banje: mapa, stanje na terenu, analize i anketa građana." />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="naslovna.css" />
 </head>
-<body>
+<body class="nk">
 
-<header class="hero">
-  <div class="container">
-    <p class="eyebrow">Inicijativa zajednice · Niš</p>
-    <h1>Nišavski biciklistički koridor</h1>
-    <p class="subtitle">Mapirano stanje keja Nišave, osnova za biciklistički koridor od Medoševca do Niške Banje.</p>
-    <div class="cta">
-      <a href="#mapa" class="btn btn-primary">Pogledaj mapu</a>
-      <a href="https://chat.whatsapp.com/HYK0lrtDDGF2l2MHmeKPf1" target="_blank" rel="noopener" class="btn btn-wa" title="Pridruži se WhatsApp grupi zajednice">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
-        </svg>
-        <span>Uključi se</span>
+<nav class="nk-nav" id="nk-nav" aria-label="Glavna navigacija">
+  <div class="nk-nav-pill">
+    <ul class="nk-nav-links nk-nav-left">
+      <li><a href="#stanje">Stanje</a></li>
+      <li><a href="#mapa">Mapa</a></li>
+      <li><a href="analize.html">Analize</a></li>
+    </ul>
+    <a href="#top" class="nk-brand" aria-label="Nišavski koridor, na vrh strane">
+      <span class="nk-brand-name">NIŠAVSKI KORIDOR</span>
+      <span class="nk-brand-sub">Medoševac · Niška Banja</span>
+    </a>
+    <ul class="nk-nav-links nk-nav-right">
+      <li><a href="#glas">Anketa</a></li>
+      <li><a href="#galerija">Galerija</a></li>
+      <li><a href="#ukljucise">Uključi se</a></li>
+    </ul>
+    <button class="nk-menu-btn" id="nk-menu-btn" type="button" aria-expanded="false" aria-controls="nk-menu">Meni</button>
+  </div>
+  <div class="nk-menu" id="nk-menu" hidden>
+    <a href="#stanje">Stanje</a>
+    <a href="#mapa">Mapa</a>
+    <a href="analize.html">Analize</a>
+    <a href="#glas">Anketa</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#ukljucise">Uključi se</a>
+    <a href="index2.html">Detaljniji pregled trenutnog stanja</a>
+  </div>
+</nav>
+
+<header class="nk-hero" id="top">
+  <div class="nk-hero-slides" id="nk-hero-slides" aria-hidden="true">
+    <figure class="nk-slide is-active" data-cap="Centar, kej uz Nišavu"><img src="data/images/6aeb65681492bfdb.jpg" alt="" /></figure>
+    <figure class="nk-slide" data-cap="Brzi Brod, njive uz reku"><img src="data/images/7c09c8a2fb69cf09.jpg" alt="" loading="lazy" /></figure>
+    <figure class="nk-slide" data-cap="Niška Banja, letnjikovac uz reku"><img src="data/images/86acce6600511ddd.jpg" alt="" loading="lazy" /></figure>
+    <figure class="nk-slide" data-cap="Centar, kod Tvrđave"><img src="data/images/5d8f62eae3b9b1ea.jpg" alt="" loading="lazy" /></figure>
+    <figure class="nk-slide" data-cap="Niška Banja, sportski tereni"><img src="data/images/98f5375ed19cd476.jpg" alt="" loading="lazy" /></figure>
+  </div>
+  <div class="nk-hero-shade" aria-hidden="true"></div>
+
+  <div class="nk-wrap nk-hero-inner">
+    <p class="nk-eyebrow nk-eyebrow-light">Inicijativa zajednice · Niš</p>
+    <h1 class="nk-hero-title">Jedna neprekinuta staza duž Nišave, od Medoševca do Niške Banje.</h1>
+    <p class="nk-hero-sub">Mapirali smo kej metar po metar. Sada tražimo ljude koji će pomoći da on postane koridor.</p>
+    <div class="nk-hero-cta">
+      <a href="#mapa" class="nk-btn nk-btn-light">Pogledaj mapu <span aria-hidden="true">→</span></a>
+      <a href="https://chat.whatsapp.com/HYK0lrtDDGF2l2MHmeKPf1" target="_blank" rel="noopener" class="nk-btn nk-btn-glass">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+        WhatsApp grupa
       </a>
-      <a href="https://www.instagram.com/nisavski_koridor/" target="_blank" rel="noopener" class="btn btn-ig" aria-label="Prati nas na Instagramu">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-        <span>@nisavski_koridor</span>
+      <a href="https://www.instagram.com/nisavski_koridor/" target="_blank" rel="noopener" class="nk-btn nk-btn-glass">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @nisavski_koridor
       </a>
     </div>
+  </div>
+
+  <div class="nk-hero-foot nk-wrap">
+    <div class="nk-hero-progress" id="nk-hero-progress" aria-hidden="true"></div>
+    <p class="nk-hero-cap" id="nk-hero-cap">Centar, kej uz Nišavu</p>
   </div>
 </header>
 
-<section id="glas" class="glas-section">
-  <div class="container">
-    <p class="glas-intro">Šta građani Niša kažu o ideji koridora — iz <a href="#anketa">ankete sa 277 odgovora</a>:</p>
-    <div class="anketa-quotes" id="anketa-quotes" hidden>
-      <button class="quote-nav quote-prev" type="button" aria-label="Prethodni komentar">‹</button>
-      <div class="quote-card">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-        <p class="quote-text" id="quote-text">—</p>
-        <div class="quote-meta">
-          <span id="quote-idx">1</span> / <span id="quote-total">—</span> · anoniman komentar iz ankete
+<main>
+
+<!-- ============ STANJE ============ -->
+<section id="stanje" class="nk-section nk-dark">
+  <div class="nk-wrap nk-stanje">
+    <div class="nk-stanje-photo reveal">
+      <img src="data/images/e5610ae68a1752b3.jpg" alt="Nišava i zarasla obala u Medoševcu" loading="lazy" />
+      <div class="nk-photo-card">
+        <span class="nk-eyebrow">Ukupna dužina trase</span>
+        <div class="nk-photo-card-row">
+          <span class="nk-big"><span id="kpi-trasa">—</span> km</span>
+        </div>
+        <span class="nk-photo-card-sub">od Medoševca do Niške Banje</span>
+      </div>
+    </div>
+    <div class="nk-stanje-text">
+      <p class="nk-eyebrow nk-eyebrow-light">Trenutno stanje</p>
+      <h2 class="nk-h2 reveal">Šta smo našli na terenu, u brojkama</h2>
+      <p class="nk-lead reveal">Izračunato iz <strong>447 mapiranih tačaka i segmenata</strong> duž keja.</p>
+      <dl class="nk-kpis reveal">
+        <div class="nk-kpi"><dt>prekida u kretanju</dt><dd id="kpi-prekidi">—</dd><span class="nk-kpi-sub"><span id="kpi-prekidi-density">—</span> m između prekida</span></div>
+        <div class="nk-kpi"><dt>uličnih svetiljki</dt><dd id="kpi-osvetljenje">—</dd><span class="nk-kpi-sub">≈ <span id="kpi-osvetljenje-density">—</span> m između svetiljki</span></div>
+        <div class="nk-kpi"><dt>klupa</dt><dd id="kpi-klupe">—</dd><span class="nk-kpi-sub">≈ <span id="kpi-klupe-density">—</span> m između klupa</span></div>
+        <div class="nk-kpi"><dt>stepenica</dt><dd id="kpi-stepenice">—</dd><span class="nk-kpi-sub">prepreka za bicikle</span></div>
+        <div class="nk-kpi"><dt>rampi</dt><dd id="kpi-rampe">—</dd><span class="nk-kpi-sub">mesta za prelaz</span></div>
+      </dl>
+      <a href="index2.html" class="nk-btn nk-btn-outline-light">Detaljniji pregled trenutnog stanja <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALIZE ============ -->
+<section id="analize" class="nk-section">
+  <div class="nk-wrap nk-analize">
+    <div class="nk-analize-list">
+      <p class="nk-eyebrow">Analize</p>
+      <h2 class="nk-h2 reveal">Šta podaci govore o keju</h2>
+      <div class="nk-acc" id="nk-acc">
+        <div class="nk-acc-item is-open" data-img="data/images/2107b5be3187b724.jpg" data-alt="Automobili parkirani na trotoaru uz kej u Medoševcu">
+          <button type="button" class="nk-acc-head" aria-expanded="true" aria-controls="acc-2" id="acc-2-btn"><span class="nk-acc-num">2</span>Nivo saobraćajnog stresa</button>
+          <div class="nk-acc-body" id="acc-2" role="region" aria-labelledby="acc-2-btn">
+            <p>Sam kej je miran; stres je na ulazima. Do keja i nazad mirnim ulicama može da stigne 39,7 % od procenjenih 182.331 stanovnika u krugu od 2 km, a deca samo 7,8 %.</p>
+            <a href="2.level_of_traffic_stress.html" class="nk-link">Otvori analizu →</a>
+          </div>
+        </div>
+        <div class="nk-acc-item" data-img="data/images/31ed04ad623b65ee.jpg" data-alt="Stepenice ispod mosta u Centru">
+          <button type="button" class="nk-acc-head" aria-expanded="false" aria-controls="acc-8" id="acc-8-btn"><span class="nk-acc-num">8</span>Bezbednosni audit</button>
+          <div class="nk-acc-body" id="acc-8" role="region" aria-labelledby="acc-8-btn" hidden>
+            <p>68 % trase nema adekvatno osvetljenje; najduža tamna zona je 6,5 km, od Brzog Broda ka Niškoj Banji. Gabrovačka Reka ima 37 stepenica, više nego sve ostale deonice zajedno.</p>
+            <a href="8.safety_audit.html" class="nk-link">Otvori analizu →</a>
+          </div>
+        </div>
+        <div class="nk-acc-item" data-img="data/images/91423e24bf0f1562.jpg" data-alt="Zemljana staza kroz zelenilo u Niškoj Banji">
+          <button type="button" class="nk-acc-head" aria-expanded="false" aria-controls="acc-91" id="acc-91-btn"><span class="nk-acc-num">9.1</span>Senka i krošnje</button>
+          <div class="nk-acc-body" id="acc-91" role="region" aria-labelledby="acc-91-btn" hidden>
+            <p>Biciklistička staza je u junu u senci 11,6 % vremena, a pešačka na donjem bedemu 23,8 %, iako ih deli desetak metara. Najduži deo bez ijednog drveta je 3,1 km.</p>
+            <a href="9.1.shade_and_tree_canopy_coverage.html" class="nk-link">Otvori analizu →</a>
+          </div>
+        </div>
+        <div class="nk-acc-item" data-img="data/images/5cdf1aa209a67437.jpg" data-alt="Asfaltna staza uz ulicu u Medoševcu">
+          <button type="button" class="nk-acc-head" aria-expanded="false" aria-controls="acc-92" id="acc-92-btn"><span class="nk-acc-num">9.2</span>Buka i vazduh</button>
+          <div class="nk-acc-body" id="acc-92" role="region" aria-labelledby="acc-92-btn" hidden>
+            <p>Centar je jedina bučna deonica; ostalih 12 km je van domašaja saobraćaja. PM10 prelazi zakonsku granicu 76 dana godišnje, a dopušteno je 35.</p>
+            <a href="9.2.noise_and_air_quality_exposure.html" class="nk-link">Otvori analizu →</a>
+          </div>
+        </div>
+        <div class="nk-acc-item" data-img="data/images/1f6e2defa948ef52.jpg" data-alt="Njive i nebo bez senke u Brzom Brodu">
+          <button type="button" class="nk-acc-head" aria-expanded="false" aria-controls="acc-93" id="acc-93-btn"><span class="nk-acc-num">9.3</span>Termalni komfor</button>
+          <div class="nk-acc-body" id="acc-93" role="region" aria-labelledby="acc-93-btn" hidden>
+            <p>93 % trase je u jakom toplotnom stresu vrelog popodneva. Krošnja spušta zračenje na telo za 22 °C, ali 33 od 36 klupa nema nijedan sat senke.</p>
+            <a href="9.3.thermal_comfort_and_landscape_quality.html" class="nk-link">Otvori analizu →</a>
+          </div>
         </div>
       </div>
-      <button class="quote-nav quote-next" type="button" aria-label="Sledeći komentar">›</button>
+      <a href="analize.html" class="nk-btn nk-btn-dark">Sve analize <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="nk-analize-photo reveal" id="nk-acc-photo">
+      <img src="data/images/2107b5be3187b724.jpg" alt="Automobili parkirani na trotoaru uz kej u Medoševcu" loading="lazy" />
     </div>
   </div>
 </section>
 
-<section id="pregled" class="pregled">
-  <div class="container">
-    <h2>Trenutno stanje, u brojkama</h2>
-    <p class="lead">Izračunato iz <strong>447 mapiranih tačaka i segmenata</strong>.</p>
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-value" id="kpi-trasa">—</div>
-        <div class="kpi-label">km ukupna dužina trase</div>
-        <div class="kpi-sub">od Medoševca do Niške Banje</div>
+<!-- ============ MAPA ============ -->
+<section id="mapa" class="nk-section nk-section-tight">
+  <div class="nk-wrap">
+    <div class="nk-head-row">
+      <div>
+        <p class="nk-eyebrow">Interaktivna mapa</p>
+        <h2 class="nk-h2 reveal">Tri staze, desetak metara razmaka</h2>
       </div>
-      <div class="kpi">
-        <div class="kpi-value" id="kpi-prekidi">—</div>
-        <div class="kpi-label">prekida u kretanju</div>
-        <div class="kpi-sub"><span id="kpi-prekidi-density">—</span> m između prekida</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-value" id="kpi-osvetljenje">—</div>
-        <div class="kpi-label">uličnih svetiljki</div>
-        <div class="kpi-sub">≈ <span id="kpi-osvetljenje-density">—</span> m između svetiljki</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-value" id="kpi-klupe">—</div>
-        <div class="kpi-label">klupa</div>
-        <div class="kpi-sub">≈ <span id="kpi-klupe-density">—</span> m između klupa</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-value" id="kpi-stepenice">—</div>
-        <div class="kpi-label">stepenica</div>
-        <div class="kpi-sub">prepreka za bicikle</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-value" id="kpi-rampe">—</div>
-        <div class="kpi-label">rampe</div>
-        <div class="kpi-sub">mesta za prelaz</div>
-      </div>
+      <p class="nk-lead nk-head-aside">Biciklistička staza i pešačke na gornjem i donjem bedemu. Klikni bilo koji simbol za detalje i fotografiju.</p>
     </div>
+    <div class="nk-legend">
+      <span><i style="background:#e76f1f"></i>Biciklistička staza <span class="muted">(puna = osa, isprekidana = prilazi)</span></span>
+      <span><i style="background:#4f87a5"></i>Pešačka, gornji bedem</span>
+      <span><i style="background:#7d3c98"></i>Pešačka, donji bedem</span>
+    </div>
+    <div class="nk-map-frame">
+      <div id="map" aria-label="Mapa Nišavskog biciklističkog koridora"></div>
+    </div>
+    <p class="legend-note nk-map-note">Slojeve biraš u uglu mape. Dugme „☀" otvara shadeMap.app za senku u bilo koje doba dana.</p>
   </div>
 </section>
 
-<section id="mapa" class="mapa-section">
-  <div class="container">
-    <h2>Interaktivna mapa</h2>
-    <p class="lead">Koridor čine <strong>tri paralelne staze</strong> na desetak metara razmaka, biciklistička i pešačke na gornjem i donjem bedemu:</p>
-    <div class="mreza-legend">
-      <span class="ml-item"><span class="ml-line" style="background:#e76f1f"></span> Biciklistička staza <span class="muted">(puna linija = glavna osa, isprekidana = prilazi)</span></span>
-      <span class="ml-item"><span class="ml-line" style="background:#4f87a5"></span> Pešačka - gornji bedem</span>
-      <span class="ml-item"><span class="ml-line" style="background:#7d3c98"></span> Pešačka - donji bedem</span>
-    </div>
-  </div>
-  <div id="map" aria-label="Mapa Nišavskog biciklističkog koridora"></div>
-  <div class="container">
-    <div class="legend-note">
-      <strong>Savet:</strong> klikni na bilo koji simbol za detalje.
-    </div>
-  </div>
-</section>
-
-<section id="analiza" class="analiza">
-  <div class="container">
-    <h2>Analiza po tipu</h2>
-
-    <div class="analiza-grid">
-      <div class="card">
-        <h3>Tipovi podloge</h3>
-        <p class="card-sub">Mapirano je <span id="staze-total">—</span> m segmenata staza duž trase.</p>
-        <div class="bars" id="bars-podloga"></div>
-      </div>
-
-      <div class="card">
-        <h3>Urbana oprema</h3>
-        <p class="card-sub">Šta postoji duž korisnih delova trase.</p>
-        <div class="bars" id="bars-oprema"></div>
-      </div>
-
-      <div class="card">
-        <h3>Zelena infrastruktura (linije)</h3>
-        <p class="card-sub">Deonice gde je mapirana vegetacija (kao linijski elementi).</p>
-        <div class="bars" id="bars-zelena"></div>
-      </div>
-
-      <div class="card">
-        <h3>Gustina po kilometru trase</h3>
-        <p class="card-sub">Koliko često se nešto pojavljuje na 1 km koridora.</p>
-        <div class="bars" id="bars-gustina"></div>
-      </div>
-
-      <div class="card">
-        <h3>Tipovi prekida</h3>
-        <p class="card-sub">Konkretni razlozi prekida u kretanju duž trase.</p>
-        <div class="bars" id="bars-prekidi-tipovi"></div>
+<!-- ============ GLAS / ANKETA ============ -->
+<section id="glas" class="nk-section nk-sand">
+  <div class="nk-wrap">
+    <div class="nk-quote-block">
+      <p class="nk-eyebrow">Glas građana</p>
+      <div class="anketa-quotes nk-quotes" id="anketa-quotes" hidden>
+        <button class="quote-nav quote-prev nk-round" type="button" aria-label="Prethodni komentar">←</button>
+        <div class="quote-card">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <p class="quote-text" id="quote-text">—</p>
+          <div class="quote-meta">
+            <span id="quote-idx">1</span> / <span id="quote-total">—</span> · anoniman komentar iz ankete
+          </div>
+        </div>
+        <button class="quote-nav quote-next nk-round" type="button" aria-label="Sledeći komentar">→</button>
       </div>
     </div>
   </div>
 </section>
 
-<section id="visina" class="visina-section">
-  <div class="container">
-    <h2>Visinski profil trase</h2>
-    <p class="lead">Visine duž koridora, na svakih 50 m, iz SRTM modela terena (30 m).</p>
+<section id="anketa" class="nk-section">
+  <div class="nk-wrap">
+    <div class="nk-head-row">
+      <div>
+        <p class="nk-eyebrow">Anketa, april 2026.</p>
+        <h2 class="nk-h2 reveal">Šta građani misle</h2>
+      </div>
+      <p class="nk-lead nk-head-aside"><strong id="anketa-total">—</strong> odgovora građana Niša o tome kako koriste kej i da li podržavaju koridor. Prikazani su samo anonimni zbirni podaci.</p>
+    </div>
+    <div class="anketa-grid nk-anketa" id="anketa-grid"></div>
+  </div>
+</section>
 
-    <div class="profile-stats" id="profile-stats"></div>
-
-    <div class="profile-chart-wrap" id="profile-chart-wrap">
-      <svg id="profile-svg" class="profile-svg" aria-label="Visinski profil duž trase koridora"></svg>
-      <div class="profile-tooltip" id="profile-tooltip" hidden>
-        <div class="tt-elev"></div>
-        <div class="tt-meta"></div>
+<!-- ============ GALERIJA ============ -->
+<section id="galerija" class="nk-section nk-section-tight">
+  <div class="nk-wrap">
+    <div class="nk-head-row">
+      <div>
+        <p class="nk-eyebrow">Sa terena</p>
+        <h2 class="nk-h2 reveal">Kej kakav je danas</h2>
+      </div>
+      <div class="nk-carousel-ctrl">
+        <button type="button" class="nk-round" id="gal-prev" aria-label="Prethodne fotografije">←</button>
+        <span class="nk-counter" id="gal-counter" aria-live="polite">—</span>
+        <button type="button" class="nk-round" id="gal-next" aria-label="Sledeće fotografije">→</button>
       </div>
     </div>
-
-    <h3 style="margin-top: 1.5rem;">Po deonicama</h3>
-    <p class="muted" style="margin-bottom: 1rem;">Uspon i pad po deonici, raspon visina i najveći lokalni nagib.</p>
-    <div class="profile-deonice" id="profile-deonice"></div>
+    <div class="chip-filters nk-chips" id="gallery-filters"></div>
   </div>
-</section>
-
-<section id="zelenilo" class="zelenilo-section">
-  <div class="container">
-    <h2>Pokrivenost zelenila i senka</h2>
-    <p class="lead">Senku na trasi daje samo drveće; trava i njive ne. Traka ispod grubo pokazuje gde satelitska klasifikacija zemljišta (ESA WorldCover 2021, 10 m) vidi drveće uz trasu.</p>
-
-    <h3 style="margin-top: 1.5rem;">Drvored duž cele trase</h3>
-    <div class="shade-strip-wrap">
-      <div class="shade-strip" id="shade-strip-total"></div>
-      <div class="shade-strip-axis" id="shade-strip-axis"></div>
-    </div>
-
-    <div class="legend-note" style="margin-top: 1.5rem;">
-      <strong>Koliko stvarno ima hlada?</strong> Klasa zemljišta iz trake gore nije isto što i senka na stazi. Zato smo senku izračunali kako treba — praćenjem zraka od sunca preko satelitske mape <em>visina krošnji</em> rezolucije 1 m, sat po sat, za četiri doba godine, i to zasebno za sve tri paralelne staze u koridoru:
-      <ul class="lead-list">
-        <li>Biciklistička staza je u junu u senci <strong>11.6 %</strong> vremena, a pešačka na donjem bedemu <strong>23.8 %</strong>, iako ih deli desetak metara.</li>
-        <li>Najduži deo biciklističke staze bez ijednog drveta uz nju je <strong>3.1 km</strong>.</li>
-      </ul>
-      <a href="9.1.shade_and_tree_canopy_coverage.html#senka" class="btn btn-inline">Pogledaj detaljnu analizu senke →</a>
-    </div>
-
-    <p class="muted" style="margin-top: 1.5rem;">Dugme „<span style="color:#d8a93a;font-weight:700">☀</span>" gore levo na mapi otvara shadeMap.app, gde se senka (sa zgradama i terenom) proverava za bilo koji datum i sat.</p>
-
-    <h3 style="margin-top: 2.5rem;">Kontekst: pokrivenost zemljišta</h3>
-    <p class="muted">Šta okružuje trasu: drveće, trava, zemljište, izgrađeno ili voda. Objašnjava zašto je neka deonica bez senke (npr. njiva) ili u senci (npr. šuma).</p>
-
-    <div class="lc-legend" id="lc-legend"></div>
-
-    <h4 style="margin-top: 1rem;">Ukupno duž cele trase</h4>
-    <div class="lc-bar-row">
-      <div class="label">Cela trasa</div>
-      <div class="lc-bar" id="lc-totals-bar"></div>
-      <div class="km" id="lc-totals-km">—</div>
-    </div>
-
-    <h4 style="margin-top: 1.5rem;">Po deonicama</h4>
-    <div class="lc-by-deonica" id="lc-by-deonica"></div>
-  </div>
-</section>
-
-<section id="deonice" class="deonice-section">
-  <div class="container">
-    <h2>Po deonicama</h2>
-    <p class="lead">Koridor je podeljen na 6 deonica. Sve trake koriste iste skale, pa se deonice mogu direktno porediti.</p>
-    <div class="deonice-grid" id="deonice-grid"></div>
-    <p class="muted" style="margin-top: 1.5rem;">Granice deonica su prikazane na <a href="#mapa">mapi</a> kao sloj „Granice deonica".</p>
-  </div>
-</section>
-
-<section id="anketa" class="anketa-section">
-  <div class="container">
-    <h2>Šta građani misle</h2>
-    <p class="lead">Anketa iz aprila 2026: <strong id="anketa-total">—</strong> odgovora građana Niša o tome kako koriste kej i da li podržavaju koridor.</p>
-    <div class="anketa-grid" id="anketa-grid"></div>
-    <p class="muted" style="margin-top: 1.5rem;">Prikazani su samo anonimni zbirni podaci i komentari bez mejlova i telefona. Komentari su <a href="#glas">na vrhu strane</a>.</p>
-  </div>
-</section>
-
-<section id="galerija" class="galerija-section">
-  <div class="container">
-    <h2>Sa terena</h2>
-    <p class="lead">Fotografije sa mapiranja. Filtriraj po kategoriji ili klikni sliku za detalje.</p>
-    <div class="chip-filters" id="gallery-filters"></div>
-    <div class="gallery-grid" id="gallery-grid"></div>
+  <div class="nk-track-wrap">
+    <div class="gallery-grid nk-track" id="gallery-grid"></div>
   </div>
 </section>
 
@@ -243,63 +245,77 @@
   </div>
 </div>
 
-<section id="ukljucise" class="cta-section">
-  <div class="container">
-    <h2>Uključi se</h2>
-    <p class="lead">Ovi podaci su prvi korak. Tražimo bicikliste, pešake, stanovnike keja, urbaniste i ljude iz gradskih službi da zajedno odredimo kako koridor treba da izgleda.</p>
-    <div class="cta-cards">
-      <a href="https://chat.whatsapp.com/HYK0lrtDDGF2l2MHmeKPf1" target="_blank" rel="noopener" class="cta-card cta-card-link cta-card-wa">
-        <div class="cta-card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/>
-          </svg>
-        </div>
-        <h3>Uđi u WhatsApp grupu</h3>
-        <p>Tu se dogovaraju naredni koraci i odatle kreće sve ostalo:</p>
-        <ul class="cta-list">
-          <li><strong>Prijavi prepreku</strong> - javi novi prekid, oštećenje ili problem da dopunimo mapu.</li>
-          <li><strong>Pridruži se mapiranju</strong> - zajednički obilasci i merenja terena u sezoni.</li>
-          <li><strong>Podeli inicijativu</strong> - što nas je više, veće su šanse za koridor.</li>
-        </ul>
-      </a>
-      <a href="https://www.instagram.com/nisavski_koridor/" target="_blank" rel="noopener" class="cta-card cta-card-link cta-card-ig">
-        <div class="cta-card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </div>
-        <h3>Prati na Instagramu</h3>
-        <p><strong>@nisavski_koridor</strong> — najave okupljanja, fotografije sa terena i novosti inicijative.</p>
-      </a>
+<!-- ============ UKLJUČI SE ============ -->
+<section id="ukljucise" class="nk-section nk-dark">
+  <div class="nk-wrap nk-join">
+    <div class="nk-join-text">
+      <p class="nk-eyebrow nk-eyebrow-light">Uključi se</p>
+      <h2 class="nk-h2 nk-h2-xl reveal">Koridor pravimo zajedno.</h2>
+      <p class="nk-lead">Tražimo bicikliste, pešake, stanovnike keja, urbaniste i ljude iz gradskih službi.</p>
+      <div class="nk-join-cards">
+        <a href="https://chat.whatsapp.com/HYK0lrtDDGF2l2MHmeKPf1" target="_blank" rel="noopener" class="nk-join-card reveal">
+          <span class="nk-join-label">WhatsApp grupa</span>
+          <h3>Dogovori, obilasci, prijave prepreka</h3>
+          <p>Javi novi prekid ili oštećenje, pridruži se mapiranju na terenu i podeli inicijativu.</p>
+          <span class="nk-link">Uđi u grupu →</span>
+        </a>
+        <a href="https://www.instagram.com/nisavski_koridor/" target="_blank" rel="noopener" class="nk-join-card reveal">
+          <span class="nk-join-label">Instagram</span>
+          <h3>@nisavski_koridor</h3>
+          <p>Najave okupljanja, fotografije sa terena i novosti inicijative.</p>
+          <span class="nk-link">Prati nas →</span>
+        </a>
+      </div>
+    </div>
+    <div class="nk-join-photo reveal">
+      <img src="data/images/de844525cbaee026.jpg" alt="Biciklista na zemljanoj stazi na bedemu u Niškoj Banji" loading="lazy" />
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
+</main>
+
+<footer class="nk-footer">
+  <div class="nk-wrap nk-footer-grid">
+    <div class="nk-footer-brand">
+      <span class="nk-brand-name">NIŠAVSKI KORIDOR</span>
+      <p>Inicijativa zajednice za biciklistički koridor duž keja Nišave, Niš.</p>
+      <div class="nk-social">
+        <a href="https://chat.whatsapp.com/HYK0lrtDDGF2l2MHmeKPf1" target="_blank" rel="noopener" aria-label="WhatsApp grupa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 016.988 2.896 9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.886-9.885 9.886m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.488"/></svg>
+        </a>
+        <a href="https://www.instagram.com/nisavski_koridor/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="nk-footer-h">Stranice</p>
+      <ul class="nk-footer-links">
+        <li><a href="index2.html">Detaljniji pregled trenutnog stanja</a></li>
+        <li><a href="analize.html">Analize</a></li>
+        <li><a href="dnevnik.html">Tehnički dnevnik</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="nk-footer-h">Na ovoj strani</p>
+      <ul class="nk-footer-links nk-footer-links-sm">
+        <li><a href="#stanje">Stanje</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="#anketa">Anketa</a></li>
+        <li><a href="#galerija">Galerija</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nk-wrap nk-footer-meta">
     <p>Podaci: terensko mapiranje 2026. · Osnova: OpenStreetMap · Mapa: Leaflet.js</p>
-    <p class="muted">Nišavski biciklistički koridor — inicijativa zajednice, Niš</p>
-
-    <p class="footer-nav">
-      <a href="analize.html">Analize podataka</a>
-      <span class="footer-sep">·</span>
-      <a href="dnevnik.html">Tehnički dnevnik</a>
-      <span class="footer-sep">·</span>
-      <a href="https://chat.whatsapp.com/HYK0lrtDDGF2l2MHmeKPf1" target="_blank" rel="noopener">WhatsApp grupa</a>
-    </p>
-
-    <p class="muted footer-meta">
-      <a href="https://www.instagram.com/nisavski_koridor/" target="_blank" rel="noopener">Instagram</a>
-      <span class="footer-sep">·</span>
-      Otvoreni kod pod <a href="LICENSE" target="_blank" rel="noopener">GPL 3.0</a> licencom
-      <span class="footer-sep">·</span>
-      <a href="https://github.com/biciklisticki-koridor-nis/biciklisticki-koridor-nis.github.io" target="_blank" rel="noopener">GitHub</a>
-    </p>
+    <p>Otvoreni kod pod <a href="LICENSE" target="_blank" rel="noopener">GPL 3.0</a> licencom · <a href="https://github.com/biciklisticki-koridor-nis/biciklisticki-koridor-nis.github.io" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
+<script src="naslovna.js"></script>
 
 </body>
 </html>
