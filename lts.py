@@ -1232,6 +1232,8 @@ def main():
     # ograničenja ne zavise od klasifikacije.
     for name, kw in (("brzina_plus_10", {"speed_bump": 10}),
                      ("stambene_kao_lts3", {"low_residential": False}),
+                     # konzervativni scenario: obe nesigurnosti podataka nepovoljno
+                     ("konzervativni", {"speed_bump": 10, "low_residential": False}),
                      ("bez_pesackih_staza", {"footways": False})):
         alt = build_net(osm, **kw)
         assert alt.node_ix == net.node_ix
@@ -1248,6 +1250,7 @@ def main():
         sens[name] = pct(conn2(popv, dall_alt, cells_of(ra), CATCH_M, DETOUR))
     r0 = route(net, 2, split_by_k[2], sources, pairs_by_k[2], dirs=(0,))
     ra0 = route(net, None, {}, sources, pairs_by_k[None], dirs=(0,))
+    smer_ok = np.isfinite(cells_of(r0)[0])
     sens["jednosmerne_ignorisane"] = pct(conn2(popv, cells_of(ra0), cells_of(r0),
                                                CATCH_M, DETOUR))
     sens["jednosmernih_kolovoza"] = sum(
@@ -1257,6 +1260,26 @@ def main():
     print(f"    osetljivost: {sens}")
 
     # --- barijere (k=2) ---
+    # Za opis mesta: najbliža druga imenovana ulica (ukrštanje ili okolina).
+    name_grid = Grid(60.0)
+    for (u_, v_, _l, wi) in net.edges:
+        nm = net.winfo[wi]["name"]
+        if nm and net.winfo[wi]["hw"] in CROSSABLE:
+            a_, b_ = net.xy[u_], net.xy[v_]
+            m_ = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+            name_grid.add_point(m_, (m_, nm))
+
+    def nearest_other_street(p, own):
+        for r in (60.0, 150.0, 300.0):
+            best, bd = None, math.inf
+            for q, nm in name_grid.near(p, r):
+                d = math.hypot(q[0] - p[0], q[1] - p[1])
+                if nm != own and d < bd and d <= r:
+                    best, bd = nm, d
+            if best:
+                return best
+        return None
+
     print("  Rangiram barijere...", flush=True)
     base_tot, base_ok = conn2(popv, dall, cells_of(res[2]), CATCH_M, DETOUR)
     split2 = split_by_k[2]
@@ -1412,7 +1435,7 @@ def main():
                 "lts": max(net.lts[e] for e in blk), "kmh": w["v"],
                 "kmh_izvor": w["v_src"], "trake": w["n"], "trake_izvor": w["n_src"],
                 "pravilo": w["rule"], "_p": mid,
-                "mera": "odvojena staza ili smirivanje do LTS 2"}
+                "mera": ("odvojena staza" if (w["n"] or 2) >= 4 else "smirivanje na 30 km/h")}
 
     def to_lonlat(p):
         from koridor import M_PER_DEG_LAT, M_PER_DEG_LON
@@ -1440,12 +1463,17 @@ def main():
         pool.remove(item)
         g, kind, obj = item
         (chosen_cross if kind == "prelaz" else chosen_block).append(obj)
+        prev = current
         current += marg
         d = describe(kind, obj)
         d["lon"], d["lat"] = to_lonlat(d.pop("_p"))
-        d["prikljucuje"] = round(marg)
+        # zaokružuje se zbir, ne red, pa se redovi sabiraju u ukupno
+        d["prikljucuje"] = round(current) - round(prev)
         d["sam_prikljucuje"] = round(g)
-        d["deonica"] = deonica_at(planar_xy(d["lon"], d["lat"]))["deonica"]
+        da = deonica_at(planar_xy(d["lon"], d["lat"]))
+        d["deonica"] = da["deonica"]
+        d["km"] = round(da["km"], 2)
+        d["kod"] = nearest_other_street(planar_xy(d["lon"], d["lat"]), d["ulica"])
         barijere.append(d)
     combined = current
     print(f"    top {len(barijere)}: zajedno +{combined:.0f} stanovnika "
@@ -1514,6 +1542,9 @@ def main():
     has_pair = np.zeros(ncell, dtype=bool)
     has_pair[pairs2["cell"]] = True
     bez_mreze = float(pop[unconn & ~reach_any & ~has_pair].sum())
+    island_mask = np.zeros(ncell, dtype=bool)
+    for cs in island_cells.values():
+        island_mask[cs] = True
     ostrva = []
     for r, pp in island_pop.most_common(6):
         cs = island_cells[r]
@@ -1649,6 +1680,9 @@ def main():
             # (CUTOFF_M) — obilazak veći od 2,3 puta
             "van_dometa": round(float(pop[inside & ~reach_any].sum())
                                 - sum(island_pop.values()) - bez_mreze),
+            # od toga: dostižno kad se smer zanemari, u granici pretrage
+            "samo_kontra_smeru": round(float(pop[inside & ~reach_any & smer_ok
+                                                  & has_pair & ~island_mask].sum())),
             "granica_pretrage_m": CUTOFF_M,
         },
         "ciljevi": ciljevi,

@@ -31,7 +31,10 @@
   <div class="container">
     <h2>Ko stiže do keja</h2>
     <p class="lead" id="povezanost-lead"></p>
-    <p>LTS 1 je bezbedno i za decu, LTS 2 prijatno za većinu odraslih, LTS 3 samo za sigurne bicikliste, LTS 4 veliki stres. Metod je u <a href="#s2-1">2.1</a>, stanje po deonicama u <a href="#s2-2">2.2</a>, mere u <a href="#s2-3">2.3</a>.</p>
+    <p>LTS 1 je nivo namenjen i deci, LTS 2 prijatan za većinu odraslih, LTS 3 samo za sigurne bicikliste, LTS 4 veliki stres. LTS meri samo stres od automobila, pa LTS 1 ne znači da je put bezbedan za dete samo ili pristupačan svima (<a href="#ne-obuhvata">šta analiza ne obuhvata</a>). Metod je u <a href="#s2-1">2.1</a>, stanje po deonicama u <a href="#s2-2">2.2</a>, mere u <a href="#s2-3">2.3</a>.</p>
+    <h3 style="margin-top:1.4rem;">Tri scenarija</h3>
+    <p class="muted" style="margin-top:.2rem;">Većina brzina i broja traka u OSM-u je pretpostavljena, pa rezultat zavisi od pretpostavki. Mapa prikazuje osnovni scenario.</p>
+    <div class="shade-stats" id="scenariji"></div>
     <div class="shade-map-controls">
       <div class="chip-filters" id="map-mode" role="tablist" aria-label="Prikaz na mapi">
         <button type="button" class="chip active" data-mode="stanovnici">Stanovnici</button>
@@ -88,12 +91,28 @@
     <ul class="lead-list">
       <li><strong>osa</strong> — gde staza zaista ide ulicom i gde je preseca u nivou;</li>
       <li><strong>ulazi</strong> — na kakvu ulicu izlazi svaki od mapiranih prilaza keju;</li>
-      <li><strong>povezanost</strong> — koliki deo stanovnika do 2 km može do keja i nazad bez prelaska zadatog nivoa, putem najviše 25 % dužim od najkraćeg. Prag od 25 % je iz istog izvora.</li>
+      <li><strong>povezanost</strong> — koliki deo stanovnika do 2 km može do keja i nazad bez prelaska zadatog nivoa, putem najviše 25 % dužim od najkraćeg. Prag od 25 % je iz istog izvora. Kako se računa, piše u <a href="#kako-povezanost">metodu</a>.</li>
       <li><strong>barijere</strong> — koje bi pojedinačne mere priključile najviše ljudi.</li>
     </ul>
 
     <h3 style="margin-top:1.5rem;">Šta imamo od podataka</h3>
     <div class="shade-stats" id="podaci-stats"></div>
+
+    <h3 style="margin-top:2rem;">Odakle je koji podatak</h3>
+    <div class="table-scroll">
+      <table class="senka-table lts-table">
+        <thead><tr><th class="tl">Podatak</th><th class="tl">Izvor</th><th class="tl">Vrsta</th></tr></thead>
+        <tbody class="lts-noshade">
+          <tr><td class="tl">Klasa ulice, jednosmernost, semafori, ostrva</td><td class="tl">OpenStreetMap</td><td class="tl">preuzeto</td></tr>
+          <tr><td class="tl">Brzina</td><td class="tl" id="poreklo-brzina">OpenStreetMap, ostalo 50 km/h</td><td class="tl">delom preuzeto, uglavnom pretpostavljeno</td></tr>
+          <tr><td class="tl">Broj traka</td><td class="tl" id="poreklo-trake">OpenStreetMap, ostalo 2 trake (1 za jednosmernu)</td><td class="tl">delom preuzeto, uglavnom pretpostavljeno</td></tr>
+          <tr><td class="tl">Mali protok u stambenim ulicama</td><td class="tl">klasa ulice</td><td class="tl">pretpostavljeno</td></tr>
+          <tr><td class="tl">Osa koridora, prilazi, stepenice, prekidi</td><td class="tl">terensko mapiranje 2026.</td><td class="tl">terenski provereno</td></tr>
+          <tr><td class="tl">Stanovnici po ćeliji od 100 m</td><td class="tl">WorldPop 2025</td><td class="tl">modelovano (procena, ne popis)</td></tr>
+          <tr><td class="tl">LTS ocene, povezanost, ostrva, mere</td><td class="tl">ovaj proračun</td><td class="tl">modelovano, nije provereno na terenu</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -178,7 +197,7 @@
 
     <h3 style="margin-top:2.2rem;">Sam kej: staza deljena sa pešacima</h3>
     <p id="deljena-tekst"></p>
-    <p>Kej već ima tri paralelne staze na oko devet metara razmaka, pa je dovoljna jasna podela postojećih staza, bez nove gradnje. Koliko je to hitno pokazala bi <a href="https://www.fhwa.dot.gov/publications/research/safety/pedbike/05138/" target="_blank" rel="noopener">FHWA ocena deljene staze</a> (od A do F), za koju trebaju širina staze i brojanje korisnika po satu. Te podatke još nemamo.</p>
+    <p>Kej ima tri paralelne staze na oko devet metara razmaka. Moguće je da bi jasna podela postojećih staza bila dovoljna, bez nove gradnje, ali to tek treba proveriti: potrebni su širina i stanje svake staze, njihov kontinuitet i brojanje pešaka i biciklista po satima. Broj ispitanika u anketi ne govori koliko ljudi je istovremeno na stazi. Sa tim podacima bi se mogla izračunati i <a href="https://www.fhwa.dot.gov/publications/research/safety/pedbike/05138/" target="_blank" rel="noopener">FHWA ocena deljene staze</a> (od A do F).</p>
 
     <h3 style="margin-top:2.2rem;">Propisi</h3>
     <p>Srbija nema obavezujući pravilnik o projektovanju biciklističke infrastrukture, što je Državna revizorska institucija navela kao nedostatak. Ciljne širine se zato navode iz stranih priručnika, na primer 2,0 m za dvosmernu biciklističku stazu (hrvatski pravilnik iz 2016) ili 3,0 m za dvosmernu deljenu stazu (AASHTO). To su reference, ne zakon.</p>
@@ -213,9 +232,13 @@
         <h4>Prelazi samo na raskrsnicama</h4>
         <p>Ulica se može preći samo tamo gde mreža ima čvor — na raskrsnici ili obeleženom prelazu. Semafor u krugu od 25 m čini prelaz signalisanim. Ostrvo se priznaje kad je upisano u OSM ili kad je bulevar mapiran kao dva kolovoza.</p>
       </div>
+      <div class="metod-item" id="kako-povezanost">
+        <h4>Kako se računa povezanost</h4>
+        <p>Za svaku ćeliju od 100 m traže se dva puta do keja: najkraći preko svih ulica i staza i najkraći samo ulicama do zadatog nivoa. Oba vode do bilo kog ulaza u koridor, ne samo najbližeg, i porede se sve moguće rute. Ćelija je povezana ako drugi put postoji u oba smera i nije duži od prvog za više od 25 %. „Do 2 km" znači da je najkraći put kraći od 2 km.</p>
+      </div>
       <div class="metod-item">
         <h4>Stanovnici su procena</h4>
-        <p>WorldPop 2025 raspoređuje stanovništvo po ćelijama od 100 m prema zgradama sa satelitskih snimaka i usklađuje ga sa popisom: za Niš daje oko 255.000 ljudi, a popis 2022. 249.501. Ćelija se vezuje za do deset najbližih tačaka mreže u krugu od 150 m, ali ne preko reke, pruge, autoputa ili ulice iznad zadatog nivoa.</p>
+        <p>To je broj ljudi koji žive u zahvatu, ne broj korisnika keja. WorldPop 2025 raspoređuje stanovništvo po ćelijama od 100 m prema zgradama sa satelitskih snimaka i usklađuje ga sa popisom: za Niš daje oko 255.000 ljudi, a popis 2022. 249.501. Ćelija se vezuje za do deset najbližih tačaka mreže u krugu od 150 m, ali ne preko reke, pruge, autoputa ili ulice iznad zadatog nivoa.</p>
       </div>
       <div class="metod-item">
         <h4>Koridor je naša mapa, ne OSM</h4>
@@ -226,6 +249,16 @@
         <p>Barijere iz 2.3 su kandidati. Mnoge zavise od tačnosti broja traka u OSM-u na kratkom potezu, pa svaku treba obići pre nego što se predloži gradu.</p>
       </div>
     </div>
+    <h3 id="ne-obuhvata" style="margin-top:2.4rem;">Šta analiza ne obuhvata</h3>
+    <p>LTS meri samo stres od automobila. Ne obuhvata:</p>
+    <ul class="lead-list">
+      <li>širinu i podlogu staza, rampe i kontinuitet staze (stepenice na ulazima su samo označene);</li>
+      <li>osvetljenje (delom je u <a href="8.safety_audit.html#s8-2">analizi 8.2</a>);</li>
+      <li>susrete pešaka i biciklista na samom keju;</li>
+      <li>pristupačnost za osobe sa invaliditetom i potrebe različitih grupa korisnika;</li>
+      <li>subjektivni osećaj bezbednosti.</li>
+    </ul>
+    <p>Zato LTS 1 ne garantuje da je put bezbedan za samostalno kretanje deteta ili pristupačan svima. Ove teme ne treba ubacivati u LTS model, nego ih povezati sa terenskom analizom i anketom.</p>
     <p class="muted metod-foot" id="metod-foot"></p>
   </div>
 </section>

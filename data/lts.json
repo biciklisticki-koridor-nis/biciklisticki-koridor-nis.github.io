@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "be02de4548279d6a",
+ "hash": "1c2495927ee3a84d",
  "izvori": {
   "osm": "2026-11-08",
   "worldpop": "R2025A, 2025, 100 m constrained"
@@ -6521,6 +6521,7 @@
    "ulaza_ukupno": 867,
    "brzina_plus_10": 31.1,
    "stambene_kao_lts3": 12.0,
+   "konzervativni": 10.9,
    "bez_pesackih_staza": 34.8,
    "jednosmerne_ignorisane": 49.0,
    "jednosmernih_kolovoza": 1333
@@ -6541,7 +6542,9 @@
    "lat": 43.310775,
    "prikljucuje": 2147,
    "sam_prikljucuje": 2147,
-   "deonica": "Brzi Brod"
+   "deonica": "Brzi Brod",
+   "km": 6.85,
+   "kod": "Bulevar Svetog cara Konstantina"
   },
   {
    "tip": "prelaz",
@@ -6555,9 +6558,11 @@
    "mera": "semafor ili ostrvo za prelaz",
    "lon": 21.936818,
    "lat": 43.320515,
-   "prikljucuje": 1070,
+   "prikljucuje": 1071,
    "sam_prikljucuje": 1070,
-   "deonica": "Brzi Brod"
+   "deonica": "Brzi Brod",
+   "km": 6.55,
+   "kod": "Vizantijski bulevar"
   },
   {
    "tip": "potez",
@@ -6570,12 +6575,14 @@
    "trake": 4,
    "trake_izvor": "tag",
    "pravilo": "T4: 50 km/h, 4 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "odvojena staza",
    "lon": 21.914603,
    "lat": 43.316271,
    "prikljucuje": 774,
    "sam_prikljucuje": 774,
-   "deonica": "Delta - Lidl"
+   "deonica": "Delta - Lidl",
+   "km": 4.78,
+   "kod": "Velikotrnavska"
   },
   {
    "tip": "potez",
@@ -6588,12 +6595,14 @@
    "trake": 2,
    "trake_izvor": "pretpostavka",
    "pravilo": "T4: 50 km/h, 2 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "smirivanje na 30 km/h",
    "lon": 21.896505,
    "lat": 43.312793,
    "prikljucuje": 626,
    "sam_prikljucuje": 626,
-   "deonica": "Centar"
+   "deonica": "Centar",
+   "km": 2.17,
+   "kod": "Čačanska"
   },
   {
    "tip": "potez",
@@ -6606,12 +6615,14 @@
    "trake": 2,
    "trake_izvor": "tag",
    "pravilo": "T4: 50 km/h, 2 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "smirivanje na 30 km/h",
    "lon": 21.88586,
    "lat": 43.319183,
    "prikljucuje": 517,
    "sam_prikljucuje": 517,
-   "deonica": "Medoševac"
+   "deonica": "Medoševac",
+   "km": 1.82,
+   "kod": "Drainčeva"
   },
   {
    "tip": "potez",
@@ -6624,12 +6635,14 @@
    "trake": 2,
    "trake_izvor": "pretpostavka",
    "pravilo": "T4: 50 km/h, 2 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "smirivanje na 30 km/h",
    "lon": 21.88215,
    "lat": 43.319844,
-   "prikljucuje": 336,
+   "prikljucuje": 337,
    "sam_prikljucuje": 336,
-   "deonica": "Medoševac"
+   "deonica": "Medoševac",
+   "km": 1.67,
+   "kod": "Ivana Milutinovića"
   },
   {
    "tip": "potez",
@@ -6642,12 +6655,14 @@
    "trake": 4,
    "trake_izvor": "tag",
    "pravilo": "T4: 50 km/h, 4 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "odvojena staza",
    "lon": 21.921697,
    "lat": 43.329388,
-   "prikljucuje": 326,
+   "prikljucuje": 325,
    "sam_prikljucuje": 326,
-   "deonica": "Delta - Lidl"
+   "deonica": "Delta - Lidl",
+   "km": 4.89,
+   "kod": "Studenička"
   },
   {
    "tip": "potez",
@@ -6660,12 +6675,14 @@
    "trake": 4,
    "trake_izvor": "tag",
    "pravilo": "T4: 50 km/h, 4 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "odvojena staza",
    "lon": 21.916036,
    "lat": 43.329256,
-   "prikljucuje": 220,
+   "prikljucuje": 221,
    "sam_prikljucuje": 220,
-   "deonica": "Delta - Lidl"
+   "deonica": "Delta - Lidl",
+   "km": 4.51,
+   "kod": "Ilije Birčanina"
   },
   {
    "tip": "potez",
@@ -6678,12 +6695,14 @@
    "trake": 6,
    "trake_izvor": "tag",
    "pravilo": "T4: 50 km/h, 6 traka",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "odvojena staza",
    "lon": 21.89083,
    "lat": 43.320971,
    "prikljucuje": 212,
    "sam_prikljucuje": 212,
-   "deonica": "Medoševac"
+   "deonica": "Medoševac",
+   "km": 2.16,
+   "kod": "Kej Kola srpskih sestara"
   },
   {
    "tip": "potez",
@@ -6696,12 +6715,14 @@
    "trake": 2,
    "trake_izvor": "tag",
    "pravilo": "T4: 50 km/h, 2 trake",
-   "mera": "odvojena staza ili smirivanje do LTS 2",
+   "mera": "smirivanje na 30 km/h",
    "lon": 21.887372,
    "lat": 43.319438,
    "prikljucuje": 207,
    "sam_prikljucuje": 207,
-   "deonica": "Medoševac"
+   "deonica": "Medoševac",
+   "km": 1.92,
+   "kod": "Novosadska"
   }
  ],
  "ostrva": [
@@ -6754,6 +6775,7 @@
   "u_ostrvima": 11262,
   "bez_ulice_niskog_stresa": 687,
   "van_dometa": 32099,
+  "samo_kontra_smeru": 28658,
   "granica_pretrage_m": 4650.0
  },
  "ciljevi": {

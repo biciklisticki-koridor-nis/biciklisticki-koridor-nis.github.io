@@ -21,6 +21,7 @@ const CELL_LABEL = {
 let D = null;
 let NET = null;
 let ANKETA = null;
+let MAP = null, MARKERI = [];
 
 function $(id) { return document.getElementById(id); }
 function br(x, d = 1) { return x.toFixed(d).replace(".", ","); }
@@ -48,9 +49,9 @@ function renderNalazi() {
   const iznad2 = Object.entries(km).filter(([k]) => +k > 2).reduce((a, [, v]) => a + v, 0);
   const tiles = [
     { v: br(r.lts2_pct) + " %", warn: true,
-      tekst: `stanovnika do ${D.povezanost.zahvat_m / 1000} km stiže do keja i nazad bez ulice iznad <strong>LTS 2</strong>, od ${ceo(r.stanovnika)} koliko ih tu živi.` },
+      tekst: `stanovnika do ${D.povezanost.zahvat_m / 1000} km stiže do keja i nazad bez ulice iznad <strong>LTS 2</strong>, od procenjenih ${ceo(r.stanovnika)}. To je osnovni scenario; u konzervativnom je ${br(D.povezanost.osetljivost.konzervativni)} %.` },
     { v: br(r.lts1_pct) + " %", warn: true,
-      tekst: "može da stigne <strong>dete samo</strong> (LTS 1). Mreža za decu su gotovo samo parkovske i pešačke staze." },
+      tekst: "ima put do keja samo ulicama <strong>LTS 1</strong>, nivoa namenjenog i deci. Takvu mrežu čine gotovo samo parkovske i pešačke staze." },
     { v: `${n34} od ${ul.length}`, warn: n34 > 0,
       tekst: "mapiranih ulaza izlazi na ulicu ocene <strong>3 ili 4</strong>, kojom se do keja mora doći." },
     { v: br(km["1"] || 0) + " km", warn: false,
@@ -107,6 +108,8 @@ function renderTabele() {
       sub: "u OSM-u — tabele 2 i 3 ne učestvuju" },
   ];
   $("podaci-stats").innerHTML = tiles.map(statTile).join("");
+  $("poreklo-brzina").textContent = `OpenStreetMap za ${br(p.brzina_sa_znaka_pct)} % ulica, ostale 50 km/h`;
+  $("poreklo-trake").textContent = `OpenStreetMap za ${br(p.trake_tag_pct)} % ulica, ostale 2 trake (1 za jednosmernu)`;
 }
 
 function statTile(x) {
@@ -220,7 +223,8 @@ function renderUlazi() {
 
 function renderPovezanost() {
   const r = r2();
-  $("povezanost-lead").innerHTML = `Od ${ceo(r.stanovnika)} stanovnika do ${D.povezanost.zahvat_m / 1000} km od keja (mereno mrežom ulica i staza) <strong>${br(r.lts2_pct)} %</strong> može do keja i nazad putem ocene najviše LTS 2, uz obilazak do 25 %. Za decu (LTS 1) to je ${br(r.lts1_pct)} %, za sigurne bicikliste (LTS 3) ${br(r.lts3_pct)} %.`;
+  $("povezanost-lead").innerHTML = `Od procenjenih ${ceo(r.stanovnika)} stanovnika do ${D.povezanost.zahvat_m / 1000} km od keja (mereno mrežom ulica i staza) <strong>${br(r.lts2_pct)} %</strong> može do keja i nazad putem ocene najviše LTS 2, uz obilazak do 25 %. Za decu (LTS 1) to je ${br(r.lts1_pct)} %, za sigurne bicikliste (LTS 3) ${br(r.lts3_pct)} %. To je broj ljudi koji tu žive, ne broj korisnika keja.`;
+  renderScenariji();
 
   const pctCell = (v, best) => `<td class="num${best ? " pk-best" : ""}">${br(v)} %</td>`;
   const deo = D.povezanost.po_deonici;
@@ -248,7 +252,8 @@ function renderPovezanost() {
   const delovi = [
     { label: "stiže uz LTS ≤ 2", v: r.lts2, col: CELL_COLOR[2] },
     { label: "stiže tek uz obilazak veći od 25 %", v: obilazak, col: CELL_COLOR[1] },
-    { label: "mirnim ulicama stiže samo kontra smeru, ili uz obilazak veći od 2,3 puta", v: nd.van_dometa, col: "#c46b2c" },
+    { label: "mirnim ulicama stiže samo vožnjom u kontra smeru", v: nd.samo_kontra_smeru, col: "#c46b2c" },
+    { label: "mirnim ulicama stiže tek uz obilazak veći od 2,3 puta", v: nd.van_dometa - nd.samo_kontra_smeru, col: "#a0522d" },
     { label: "ostrva — mirne ulice odsečene od keja", v: nd.u_ostrvima, col: CELL_COLOR[0] },
     { label: "nema mirne ulice u blizini", v: nd.bez_ulice_niskog_stresa, col: "#7b241c" },
   ];
@@ -259,18 +264,19 @@ function renderPovezanost() {
         <div class="fill" style="width:${(x.v / tot * 100).toFixed(1)}%;background:${x.col};border-radius:999px"></div>
       </div>
       <div class="value">${br(x.v / tot * 100)} %</div>
-    </div>`).join("");
+    </div>`).join("")
+    + `<p class="muted lts-nota">Svaki stanovnik je u tačno jednoj grupi, pa grupe zajedno daju 100 % od ${ceo(tot)} stanovnika do ${D.povezanost.zahvat_m / 1000} km. Svi procenti u ovom delu su od tog ukupnog broja.</p>`;
 
   const s = D.povezanost.osetljivost;
   const o = D.ostrva[0];
   const nepov = delovi.slice(1);
   const najveci = nepov.reduce((a, x) => (x.v > a.v ? x : a));
-  const share = x => br(x.v / (tot - r.lts2) * 100, 0);
+  const share = x => br(x.v / tot * 100);
   let uvod;
   if (najveci === delovi[1]) {
-    uvod = `<strong>Najveći deo nepovezanih ima miran put do keja, ali predug.</strong> ${share(najveci)} % njih ima put niskog stresa koji je više od 25 % duži od najkraćeg. Fale prečice preko bulevara.`;
+    uvod = `<strong>Najveći deo nepovezanih ima miran put do keja, ali predug.</strong> To je ${share(najveci)} % svih stanovnika do ${D.povezanost.zahvat_m / 1000} km: put niskog stresa postoji, ali je više od 25 % duži od najkraćeg. Fale prečice preko bulevara.`;
   } else if (najveci === delovi[2]) {
-    uvod = `<strong>Najveći deo nepovezanih je zaključan smerom.</strong> ${share(najveci)} % njih ima mirnu ulicu do keja, ali ona vodi samo u jednom smeru ili je obilazak ogroman.`;
+    uvod = `<strong>Najveći deo nepovezanih je zaključan smerom.</strong> To je ${share(najveci)} % svih stanovnika do ${D.povezanost.zahvat_m / 1000} km: mirna ulica do keja postoji, ali vodi samo u jednom smeru.`;
   } else {
     uvod = `<strong>Najveći deo nepovezanih živi na ostrvima</strong> — mirnim ulicama koje su od keja odsečene.`;
   }
@@ -296,6 +302,7 @@ function decodeLines() {
 
 function renderMap(axisGeo) {
   const map = L.map("lts-map", { scrollWheelZoom: false, preferCanvas: true });
+  MAP = map;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · WorldPop',
@@ -330,9 +337,10 @@ function renderMap(axisGeo) {
     radius: 6, color: "#fff", weight: 2, fillColor: LTS_COLOR[p.lts], fillOpacity: 1,
   }).bindTooltip(`Ulaz, km ${p.km !== null ? br(p.km, 2) : "—"}: ${p.ulica || (p.hw ? "ulica bez imena" : "staza")} — LTS ${p.lts}`)));
 
-  const barijere = L.layerGroup(D.barijere.map((b, i) => L.marker([b.lat, b.lon], {
+  MARKERI = D.barijere.map((b, i) => L.marker([b.lat, b.lon], {
     icon: L.divIcon({ className: "lts-num", html: `<span>${i + 1}</span>`, iconSize: [24, 24] }),
-  }).bindTooltip(`${i + 1}. ${b.tip === "prelaz" ? "Prelaz preko" : "Potez"} ${b.ulica || "ulice bez imena"} — priključuje ${ceo(b.prikljucuje)}`)));
+  }).bindTooltip(`${i + 1}. ${b.tip === "prelaz" ? "Prelaz preko" : "Potez"} ${b.ulica || "ulice bez imena"} — priključuje ${ceo(b.prikljucuje)}`));
+  const barijere = L.layerGroup(MARKERI);
 
   const modes = {
     stanovnici: [streetsGrey, cells, axis, barijere],
@@ -409,11 +417,15 @@ function renderCiljevi() {
         ? (b.bulevar
           ? `Semafor na prelazu preko ulice ${ulica(b.ulica)} <span class="muted">(ostrvo već postoji)</span>`
           : `Semafor ili ostrvo na prelazu preko ulice ${ulica(b.ulica)}`)
-        : `Smiriti ili odvojiti ${ceo(b.duzina_m)} m ulice ${ulica(b.ulica)}`;
+        : b.mera === "odvojena staza"
+          ? `Odvojena biciklistička staza duž ${ceo(b.duzina_m)} m ulice ${ulica(b.ulica)}`
+          : `Smirivanje saobraćaja na 30 km/h na ${ceo(b.duzina_m)} m ulice ${ulica(b.ulica)}`;
+      const gde = [`km ${br(b.km, 2)}`, esc(b.deonica), b.kod ? `kod ulice ${esc(b.kod)}` : null]
+        .filter(Boolean).join(" · ");
       const danas = `LTS ${b.lts} · ${trake(b.trake)}${b.trake_izvor === "pretpostavka" ? " (pretp.)" : ""}, ${b.kmh} km/h${b.kmh_izvor === "pretpostavka" ? " (pretp.)" : ""}${b.bulevar ? ", bulevar" : ""}`;
       return `
       <tr><td class="num">${i + 1}</td>
-          <td class="tl">${mera}<br><span class="muted">${esc(b.deonica)}</span></td>
+          <td class="tl">${mera}<br><span class="muted">${gde} · <a href="#mapa" data-mera="${i}">na mapi</a></span></td>
           <td class="tl">${danas}</td>
           <td class="num">+${ceo(b.prikljucuje)}</td>
           <td class="num">${br(cum / r.stanovnika * 100)} %</td></tr>`;
@@ -421,8 +433,16 @@ function renderCiljevi() {
     </tbody>`;
 
   const top = c.top_prikljucuje;
-  $("barijere-callout").querySelector("p").innerHTML =
-    `<strong>Deset mera zajedno priključuje ${ceo(top)} stanovnika</strong>: povezanost raste sa ${br(c.povezano_lts2_pct)} na ${br(c.povezano_lts2_posle_top)} %. To je malo, jer je nepovezana cela mreža jednosmernih i višetračnih ulica, a ne nekoliko uskih grla. Nijedna tačka nije obiđena na terenu, a većina zavisi od broja traka upisanog u OSM na kratkom potezu.`;
+  $("barijere-callout").innerHTML =
+    `<p><strong>Deset mera zajedno priključuje ${ceo(top)} stanovnika</strong>: povezanost raste sa ${br(c.povezano_lts2_pct)} na ${br(c.povezano_lts2_posle_top)} %. To je malo, jer je nepovezana cela mreža jednosmernih i višetračnih ulica, a ne nekoliko uskih grla. Zato su potrebna i rešenja za celu mrežu: kad bi bicikli smeli u oba smera u jednosmernim ulicama, povezanost bi bila ${br(D.povezanost.osetljivost.jednosmerne_ignorisane)} %, više nego posle svih deset mera.</p>
+    <p>Mere su rangirane samo po broju priključenih stanovnika. Konačan redosled treba da uzme u obzir i bezbednost, značaj za decu i osobe sa invaliditetom i tehničku izvodljivost, za šta podatke još nemamo. Nijedna tačka nije obiđena na terenu, a većina zavisi od broja traka upisanog u OSM na kratkom potezu. Smirivanje je predloženo gde ulica ima do 3 trake, jer je tada na 30 km/h po tabeli 4 LTS 2; na ulici sa 4 i više traka to ne pomaže, pa je predložena odvojena staza.</p>`;
+  $("barijere-table").addEventListener("click", e => {
+    const a = e.target.closest("[data-mera]");
+    if (!a || !MAP) return;
+    const m = MARKERI[+a.dataset.mera];
+    MAP.setView(m.getLatLng(), 16);
+    m.openTooltip();
+  });
 
   // pešaci na keju — iz ankete
   if (ANKETA) {
@@ -434,6 +454,22 @@ function renderCiljevi() {
       $("deljena-tekst").innerHTML = `LTS meri stres od automobila, a kej je pre svega šetalište. U anketi je <strong>${set.count} od ${ANKETA.total}</strong> ispitanika reklo da kej koristi za šetnju, a ${bic.count} za vožnju bicikla. <a href="https://nacto.org/publication/urban-bikeway-design-guide/designing-ages-abilities-new/" target="_blank" rel="noopener">NACTO-ov vodič za infrastrukturu za sve uzraste</a> za prirodne koridore i obale reka preporučuje biciklističku stazu sa odvojenim šetalištem kad je pešaka mnogo, a deljenu stazu samo kad ih je malo.`;
     }
   }
+}
+
+/* ── scenariji ───────────────────────────────────────────────── */
+
+function renderScenariji() {
+  const s = D.povezanost.osetljivost;
+  const base = r2().lts2_pct;
+  const tiles = [
+    { v: br(s.konzervativni) + " %", warn: true, label: "konzervativni",
+      sub: "stambene ulice LTS 3, na glavnim ulicama 10 km/h brže od ograničenja" },
+    { v: br(base) + " %", warn: false, label: "osnovni",
+      sub: "stambene ulice LTS 2, brzina jednaka ograničenju" },
+    { v: br(s.obilazak_50) + " %", warn: false, label: "labaviji kriterijum",
+      sub: "isti podaci, ali se prihvata obilazak do 50 % umesto 25 %" },
+  ];
+  $("scenariji").innerHTML = tiles.map(statTile).join("");
 }
 
 /* ── osetljivost ─────────────────────────────────────────────── */
@@ -449,11 +485,12 @@ function renderOsetljivost() {
     ["Brzina je jednaka ograničenju", "+10 km/h na glavnim ulicama", s.brzina_plus_10],
     ["Pešačke staze se mogu voziti", "pešačke staze i zone isključene", s.bez_pesackih_staza],
     ["Svi ulazi u koridor važe", `bez ${s.ulaza_kod_stepenica} od ${s.ulaza_ukupno} ulaza na 15 m od stepenica`, s.bez_ulaza_kod_stepenica],
+    ["Stambene ulice LTS 2, brzina = ograničenje", "<strong>konzervativni scenario</strong>: stambene LTS 3 i +10 km/h", s.konzervativni],
   ];
   $("osetljivost-table").innerHTML = `
     <thead><tr><th class="tl">Pretpostavka</th><th class="tl">Umesto toga</th><th>LTS 2 povezano</th><th>Razlika</th></tr></thead>
     <tbody class="lts-noshade">
-      <tr><td class="tl"><strong>Osnova</strong></td><td class="tl">—</td><td class="num"><strong>${br(base)} %</strong></td><td class="num">—</td></tr>
+      <tr><td class="tl"><strong>Osnovni scenario</strong></td><td class="tl">—</td><td class="num"><strong>${br(base)} %</strong></td><td class="num">—</td></tr>
       ${rows.map(([a, b, v]) => {
         const d = v - base;
         return `<tr><td class="tl">${a}</td><td class="tl">${b}</td><td class="num">${br(v)} %</td>
