@@ -6,6 +6,15 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/).
 ## [Neobjavljeno]
 
 ### Dodato
+- **Nova naslovna strana** (`index.html`, `naslovna.css`, `naslovna.js`):
+  - fotografija preko celog ekrana sa smenom kroz zamućenje i polaganim zumom, plutajući meni;
+  - brojke trenutnog stanja na tamnozelenoj sekciji;
+  - harmonika sa nalazima analiza;
+  - mapa, komentari i rezultati ankete;
+  - galerija kao vrteška;
+  - poziv na WhatsApp i Instagram.
+
+  Podatke i dalje puni `app.js`. Dosadašnja naslovna je sada `index2.html`, „Detaljniji pregled trenutnog stanja", i na nju vode linkovi sa nove.
 - **Analiza 2 — nivo saobraćajnog stresa (LTS)**, po Mekuria, Furth i Nixon
   (2012). Ocena 1–4 se čita iz tabela, uz pravilo najslabije karike, bez
   težina koje bismo mi birali. Koriste se originalne tabele, ne v2.2: ta traži
@@ -74,6 +83,8 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/).
   35,7 °C. Tabela sada nosi jedinicu po redu, jer nije sve u procentima.
 
 ### Izmenjeno
+- Sve strane koriste iste fontove kao nova naslovna (Fraunces za naslove,
+  Schibsted Grotesk za tekst) i isto tamnozeleno zaglavlje.
 - **Analiza 2, drugi korak dorade.**
   - Mapa ima treći prikaz, „Poreklo podataka": za svaku ulicu da li ocena
     dolazi iz OSM-a, iz pretpostavljene brzine ili broja traka, ili iz

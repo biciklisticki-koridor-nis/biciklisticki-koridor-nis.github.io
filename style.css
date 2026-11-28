@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap");
 /* ---------- design tokens ---------- */
 :root {
   --green-900: #1f3b2d;
@@ -7,7 +8,8 @@
   --earth-700: #8a5a2b;
   --earth-500: #c08a4f;
   --sand-100: #f6f0e6;
-  --sand-50:  #faf7f1;
+  --sand-50:  #f8f5ee;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
   --ink-900: #1a1f1b;
   --ink-700: #3b4a40;
   --ink-500: #6b776f;
@@ -24,7 +26,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink-900);
   background: var(--sand-50);
   line-height: 1.55;
@@ -35,8 +37,8 @@ body {
   padding: 0 1.25rem;
 }
 h1, h2, h3 { color: var(--green-900); line-height: 1.2; margin: 0 0 .6em; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2rem, 4vw + 1rem, 3.4rem); font-weight: 800; }
-h2 { font-size: clamp(1.5rem, 1.4vw + 1rem, 2.1rem); font-weight: 700; margin-top: 0; }
+h1 { font-size: clamp(2.2rem, 4vw + 1rem, 3.6rem); font-weight: 300; font-family: var(--display); }
+h2 { font-size: clamp(1.6rem, 1.4vw + 1rem, 2.3rem); font-weight: 400; font-family: var(--display); margin-top: 0; }
 h3 { font-size: 1.15rem; font-weight: 700; }
 p  { margin: 0 0 1em; color: var(--ink-700); }
 .lead { font-size: 1.08rem; color: var(--ink-700); max-width: 60ch; }
@@ -45,8 +47,8 @@ p  { margin: 0 0 1em; color: var(--ink-700); }
 /* ---------- hero ---------- */
 .hero {
   background:
-    linear-gradient(140deg, rgba(31, 59, 45, .82), rgba(47, 107, 70, .72)),
-    radial-gradient(at top right, var(--green-500), var(--green-900));
+    radial-gradient(ellipse at 85% 0%, rgba(74, 147, 103, .35), transparent 60%),
+    #10382b;
   color: #fff;
   padding: 4.5rem 0 5rem;
 }
@@ -1059,8 +1061,8 @@ footer a:hover { color: #fff; border-bottom-color: rgba(255,255,255,.6); }
 
 /* ---------- zaglavlje stranica analiza (analize.html + pojedinačne) ---------- */
 .page-hero { padding: 3rem 0 3.2rem; }
-.page-hero .eyebrow a { color: rgba(255,255,255,.75); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); }
-.page-hero .eyebrow a:hover { color: #fff; border-bottom-color: rgba(255,255,255,.7); }
+.hero .eyebrow a, .page-hero .eyebrow a { color: rgba(255,255,255,.75); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); }
+.hero .eyebrow a:hover, .page-hero .eyebrow a:hover { color: #fff; border-bottom-color: rgba(255,255,255,.7); }
 .page-hero .subtitle { margin-bottom: 0; }
 
 /* ---------- spisak analiza (analize.html) ---------- */
