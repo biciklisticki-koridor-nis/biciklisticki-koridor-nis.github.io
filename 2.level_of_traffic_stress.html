@@ -39,6 +39,7 @@
       <div class="chip-filters" id="map-mode" role="tablist" aria-label="Prikaz na mapi">
         <button type="button" class="chip active" data-mode="stanovnici">Stanovnici</button>
         <button type="button" class="chip" data-mode="ulice">Stres ulica</button>
+        <button type="button" class="chip" data-mode="poreklo">Poreklo podataka</button>
       </div>
     </div>
     <div class="heatmap-legend" id="map-legenda" style="margin-top:.6rem;"></div>
@@ -113,6 +114,7 @@
         </tbody>
       </table>
     </div>
+    <p class="muted lts-nota" id="poreklo-km"></p>
   </div>
 </section>
 
@@ -146,6 +148,7 @@
     <h3 style="margin-top:2.4rem;">Ulazi u koridor</h3>
     <p class="lead">Na kakvu ulicu izlazi svaki mapirani prilaz keju. Tom ulicom se do koridora mora doći.</p>
     <div class="bars" id="ulazi-bars"></div>
+    <div class="callout callout-info" id="ulazi-fizicki" style="margin-top:1.2rem;"></div>
     <div class="table-scroll" style="margin-top:1.4rem;">
       <table class="senka-table lts-table" id="ulazi-table">
         <caption class="sr-only">Ulazi u koridor i ocena ulice na koju izlaze</caption>
@@ -171,6 +174,16 @@
     <h4 style="margin-top:1.6rem;">Zašto ostali ne stižu</h4>
     <div class="bars" id="nedostizno-bars"></div>
     <div class="callout callout-info" id="nedostizno-callout"><p></p></div>
+
+    <h4 style="margin-top:2rem;">Razlike po deonicama</h4>
+    <p>Prosek za ceo koridor sakriva velike razlike. Za svaku deonicu: koliko stanovnika stiže, zašto ostali ne stižu i koje mere bi tu najviše pomogle.</p>
+    <div class="heatmap-legend" id="razlozi-legenda" style="margin-top:.6rem;"></div>
+    <div class="table-scroll">
+      <table class="senka-table lts-table" id="razlozi-table">
+        <caption class="sr-only">Povezanost, razlozi i mere po deonicama</caption>
+      </table>
+    </div>
+    <div class="callout callout-info" id="razlozi-callout"></div>
   </div>
 </section>
 
@@ -194,6 +207,15 @@
       </table>
     </div>
     <div class="callout callout-info" id="barijere-callout"><p></p></div>
+
+    <h3 style="margin-top:2.2rem;">Mere za decu (LTS 1)</h3>
+    <p class="lead">Isto rangiranje, ali za put kojim dete može samo: nijedna ulica ni prelaz iznad LTS 1.</p>
+    <div class="table-scroll">
+      <table class="senka-table lts-table" id="barijere1-table">
+        <caption class="sr-only">Mere za povezanost na LTS 1</caption>
+      </table>
+    </div>
+    <div class="callout callout-info" id="barijere1-callout"></div>
 
     <h3 style="margin-top:2.2rem;">Sam kej: staza deljena sa pešacima</h3>
     <p id="deljena-tekst"></p>
@@ -252,7 +274,7 @@
     <h3 id="ne-obuhvata" style="margin-top:2.4rem;">Šta analiza ne obuhvata</h3>
     <p>LTS meri samo stres od automobila. Ne obuhvata:</p>
     <ul class="lead-list">
-      <li>širinu i podlogu staza, rampe i kontinuitet staze (stepenice na ulazima su samo označene);</li>
+      <li>širinu staza i njihov kontinuitet; stepenice, rampe i podloga na ulazima su samo preklopljene sa prvim mapiranjem, ne i proverene;</li>
       <li>osvetljenje (delom je u <a href="8.safety_audit.html#s8-2">analizi 8.2</a>);</li>
       <li>susrete pešaka i biciklista na samom keju;</li>
       <li>pristupačnost za osobe sa invaliditetom i potrebe različitih grupa korisnika;</li>

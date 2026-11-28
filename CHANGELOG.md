@@ -74,6 +74,22 @@ Format prati [Keep a Changelog](https://keepachangelog.com/sr/1.1.0/).
   35,7 °C. Tabela sada nosi jedinicu po redu, jer nije sve u procentima.
 
 ### Izmenjeno
+- **Analiza 2, drugi korak dorade.**
+  - Mapa ima treći prikaz, „Poreklo podataka": za svaku ulicu da li ocena
+    dolazi iz OSM-a, iz pretpostavljene brzine ili broja traka, ili iz
+    pretpostavke o malom protoku. Ovo poslednje važi za 463 km od ~695 km
+    mreže do 2 km od keja.
+  - Nova tabela „Razlike po deonicama": udeo povezanih, raspodela razloga
+    zašto ostali ne stižu i tri mere sa najvećim sopstvenim efektom po
+    deonici. U Medoševcu 52,3 % stanovnika stiže mirnim ulicama samo u
+    kontra smeru.
+  - Ulazi: LTS ulice na izlazu odvojen je od fizičkog ulaza. Za svaki od 31
+    ulaza preklopljene su stepenice, prekidi, rampe, stanje, podloga i
+    osvetljenje iz prvog mapiranja (na 10 m od kraka). Od 19 ulaza na mirnu
+    ulicu, 11 ima stepenice ili prekid.
+  - Mere za decu (LTS 1), istim pohlepnim rangiranjem: devet mera podiže
+    povezanost sa 7,8 na samo 8,5 %. Nova osetljivost „zone 30 u stambenim
+    ulicama" daje 27,3 %.
 - **Analiza 2, dorada po recenziji.** Rezultat povezanosti se prikazuje kao
   tri scenarija: konzervativni 10,9 % (stambene ulice LTS 3 i +10 km/h),
   osnovni 39,7 % i labaviji kriterijum obilaska 47,9 %. Dodati su tabela

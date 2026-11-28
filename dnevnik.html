@@ -23,6 +23,24 @@
     <article class="post">
       <header class="post-head">
         <time datetime="2026-11-28">28. novembar 2026.</time>
+        <h2>Analiza 2, drugi korak: poreklo ocena, deonice, ulazi i deca</h2>
+      </header>
+      <p class="post-summary">Drugi deo dorade po Bojaninoj recenziji. Najvažniji novi nalaz: za decu pojedinačne mere skoro ništa ne menjaju (7,8 → 8,5 %), a zone 30 u stambenim ulicama bi dale 27,3 %. Drugi: u Medoševcu više od polovine stanovnika ima mirnu ulicu do keja, ali samo u jednom smeru.</p>
+      <div class="post-body">
+        <h3>Poreklo ocene po ulici</h3>
+        <p>Svaka ulica dobija oznaku od čega zavisi njena ocena: staza ili zona bez automobila, brzina i trake iz OSM-a, pretpostavljena brzina ili broj traka, ili pretpostavka o malom protoku. Poslednja grupa je ona gde bi tabela 4 dala drugačiju ocenu bez pretpostavke da je stambena ulica mirna, i to je 463 km od oko 695 km mreže do 2 km od keja. Na mapi se to vidi kao treći prikaz. Terenski proverene su samo osa i ulazi.</p>
+        <h3>Deonice: isti broj, različit razlog</h3>
+        <p>Grupe nepovezanih (obilazak, kontra smer, predug obilazak, ostrva, bez ulice) računaju se sada i po deonici, uz tri mere sa najvećim sopstvenim efektom. Medoševac (14,0 %) i Brzi Brod (83,0 %) se ne razlikuju samo po broju: u Medoševcu je najveća grupa „samo kontra smeru" (52,3 % stanovnika deonice), u Delti i Niškoj Banji obilazak veći od 25 %. Mera se dodeljuje deonici kojoj je najbliža, a stanovnik deonici do koje mu je put najkraći, pa veza nije savršena.</p>
+        <h3>Ulazi: LTS ulice nije isto što i prohodan ulaz</h3>
+        <p>Za svaki od 31 ulaza preklopljene su tačke iz prvog mapiranja na 10 m od kraka: stepenice, prekidi, rampe (sa nazivom kako je upisan na terenu), loše stanje i deponije, svetiljke i podloga staze koja pokriva bar pola kraka. Sa radijusom 10 m stepenice ima 10 ulaza; stara oznaka (15 m od spoljnog kraja) je davala 5. Prvo sam probao 15 m duž celog kraka, ali je to hvatalo stepenice na paralelnim pešačkim stazama. Širina nije mapirana. Ovo nije ocena pristupačnosti nego spisak za obilazak.</p>
+        <h3>Mere za decu</h3>
+        <p>Rangiranje barijera je izdvojeno u funkciju i pušteno i za LTS 1. Za decu prelaz je problem tek preko 4 i više traka (pa je mera semafor), a potez se smiruje samo ako je stambena ulica do 3 trake, inače odvojena staza. Devet mera sa efektom daje samo +1.315 stanovnika. Razlog nije u pojedinačnim tačkama: stambena ulica na 50 km/h je po tabeli 4 LTS 2. Zato je dodata osetljivost u kojoj su sve stambene ulice zona 30, i ona daje 27,3 %.</p>
+      </div>
+    </article>
+
+    <article class="post">
+      <header class="post-head">
+        <time datetime="2026-11-28">28. novembar 2026.</time>
         <h2>Analiza 2, dorada po recenziji: scenariji, grupe nepovezanih i lokacija mera</h2>
       </header>
       <p class="post-summary">Bojana je pregledala analizu 2. Najvažnija primedba: rezultat od 39,7 % je prikazan kao jedan broj, iako bez pretpostavke o stambenim ulicama pada na 12 %. Stranica sada prikazuje tri scenarija, odvaja preuzete, pretpostavljene, modelovane i terenski proverene podatke i ima odeljak o tome šta LTS ne obuhvata. Usput su nađene dve greške u prikazu i jedna nejasnoća.</p>

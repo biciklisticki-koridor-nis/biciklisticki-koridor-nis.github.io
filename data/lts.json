@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "1c2495927ee3a84d",
+ "hash": "537ff709d91e90c4",
  "izvori": {
   "osm": "2026-11-08",
   "worldpop": "R2025A, 2025, 100 m constrained"
@@ -5954,6 +5954,14 @@
    "duzina_kraka_m": 61,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": "zemljana"
+   },
    "lon": 21.876455,
    "lat": 43.324372,
    "ulica": null,
@@ -5967,6 +5975,18 @@
    "duzina_kraka_m": 9,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [
+     "zemjena rampa ka donjeg bedemu"
+    ],
+    "prekida": 0,
+    "stanje": [
+     "deponija"
+    ],
+    "svetiljki": 0,
+    "podloga": "zemljana"
+   },
    "lon": 21.881731,
    "lat": 43.324939,
    "ulica": null,
@@ -5980,6 +6000,14 @@
    "duzina_kraka_m": 106,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": "zemljana"
+   },
    "lon": 21.884067,
    "lat": 43.321711,
    "ulica": "Daničićeva",
@@ -5997,6 +6025,16 @@
    "duzina_kraka_m": 71,
    "stepenice": true,
    "prekid": true,
+   "fizicki": {
+    "stepenica": 4,
+    "rampe": [
+     "tesna rampa"
+    ],
+    "prekida": 4,
+    "stanje": [],
+    "svetiljki": 3,
+    "podloga": "asfalt"
+   },
    "lon": 21.890425,
    "lat": 43.321041,
    "ulica": "Kej Kola srpskih sestara",
@@ -6014,6 +6052,14 @@
    "duzina_kraka_m": 73,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.890815,
    "lat": 43.32063,
    "ulica": "Kneginje Ljubice",
@@ -6031,6 +6077,17 @@
    "duzina_kraka_m": 62,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 2,
+    "rampe": [
+     "tesna rampa",
+     "rampa"
+    ],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": null
+   },
    "lon": 21.890991,
    "lat": 43.320802,
    "ulica": "Kneginje Ljubice",
@@ -6048,6 +6105,17 @@
    "duzina_kraka_m": 82,
    "stepenice": false,
    "prekid": true,
+   "fizicki": {
+    "stepenica": 5,
+    "rampe": [
+     "rampa",
+     "rampa"
+    ],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": "popločana"
+   },
    "lon": 21.895682,
    "lat": 43.322417,
    "ulica": null,
@@ -6061,6 +6129,14 @@
    "duzina_kraka_m": 10,
    "stepenice": true,
    "prekid": true,
+   "fizicki": {
+    "stepenica": 2,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": "popločana"
+   },
    "lon": 21.895639,
    "lat": 43.322561,
    "ulica": null,
@@ -6074,6 +6150,16 @@
    "duzina_kraka_m": 97,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [
+     "rampa"
+    ],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.902849,
    "lat": 43.325624,
    "ulica": "Kralja Stefana Prvovenčanog",
@@ -6091,6 +6177,14 @@
    "duzina_kraka_m": 198,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.904324,
    "lat": 43.324874,
    "ulica": "Cvijićeva",
@@ -6108,6 +6202,14 @@
    "duzina_kraka_m": 136,
    "stepenice": false,
    "prekid": true,
+   "fizicki": {
+    "stepenica": 1,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": null
+   },
    "lon": 21.908777,
    "lat": 43.326034,
    "ulica": null,
@@ -6125,6 +6227,21 @@
    "duzina_kraka_m": 721,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 4,
+    "rampe": [
+     "asfaltna rampa",
+     "rampa",
+     "rampa"
+    ],
+    "prekida": 0,
+    "stanje": [
+     "loše",
+     "loše"
+    ],
+    "svetiljki": 13,
+    "podloga": "asfalt"
+   },
    "lon": 21.916239,
    "lat": 43.327089,
    "ulica": null,
@@ -6138,6 +6255,19 @@
    "duzina_kraka_m": 123,
    "stepenice": true,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 3,
+    "rampe": [
+     "rampa",
+     "rampa"
+    ],
+    "prekida": 0,
+    "stanje": [
+     "loše"
+    ],
+    "svetiljki": 1,
+    "podloga": "zemljana"
+   },
    "lon": 21.915823,
    "lat": 43.326166,
    "ulica": null,
@@ -6151,6 +6281,14 @@
    "duzina_kraka_m": 78,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": "zemljana"
+   },
    "lon": 21.918756,
    "lat": 43.324678,
    "ulica": null,
@@ -6164,6 +6302,14 @@
    "duzina_kraka_m": 27,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": "zemljana"
+   },
    "lon": 21.920684,
    "lat": 43.324908,
    "ulica": null,
@@ -6177,6 +6323,14 @@
    "duzina_kraka_m": 1593,
    "stepenice": true,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 19,
+    "rampe": [],
+    "prekida": 5,
+    "stanje": [],
+    "svetiljki": 12,
+    "podloga": "zemljana"
+   },
    "lon": 21.924865,
    "lat": 43.31226,
    "ulica": "Bulevar dr Zorana Đinđića",
@@ -6194,6 +6348,14 @@
    "duzina_kraka_m": 61,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": "zemljana"
+   },
    "lon": 21.925823,
    "lat": 43.324368,
    "ulica": "Branka Miljkovića",
@@ -6211,6 +6373,14 @@
    "duzina_kraka_m": 97,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": "zemljana"
+   },
    "lon": 21.925827,
    "lat": 43.324772,
    "ulica": "Branka Miljkovića",
@@ -6228,6 +6398,14 @@
    "duzina_kraka_m": 176,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.929469,
    "lat": 43.323995,
    "ulica": "Vizantijski bulevar",
@@ -6245,6 +6423,14 @@
    "duzina_kraka_m": 121,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 3,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": "asfalt"
+   },
    "lon": 21.925894,
    "lat": 43.316406,
    "ulica": "27. marta",
@@ -6262,6 +6448,14 @@
    "duzina_kraka_m": 125,
    "stepenice": true,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 3,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.926022,
    "lat": 43.315716,
    "ulica": null,
@@ -6275,6 +6469,14 @@
    "duzina_kraka_m": 51,
    "stepenice": false,
    "prekid": true,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 2,
+    "podloga": null
+   },
    "lon": 21.93703,
    "lat": 43.322,
    "ulica": "Bulevar Medijana",
@@ -6292,6 +6494,14 @@
    "duzina_kraka_m": 53,
    "stepenice": false,
    "prekid": true,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": null
+   },
    "lon": 21.937331,
    "lat": 43.321772,
    "ulica": "Bulevar Medijana",
@@ -6309,6 +6519,14 @@
    "duzina_kraka_m": 549,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 5,
+    "podloga": "asfalt"
+   },
    "lon": 21.936454,
    "lat": 43.318656,
    "ulica": "Bulevar Medijana",
@@ -6326,6 +6544,14 @@
    "duzina_kraka_m": 106,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 1,
+    "podloga": "asfalt"
+   },
    "lon": 21.94828,
    "lat": 43.32061,
    "ulica": "Ratka Pavlovića",
@@ -6343,6 +6569,14 @@
    "duzina_kraka_m": 445,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 1,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.96652,
    "lat": 43.312781,
    "ulica": "Pavla Sofrića",
@@ -6360,6 +6594,14 @@
    "duzina_kraka_m": 138,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.978946,
    "lat": 43.312121,
    "ulica": "AVNOJ-a",
@@ -6377,6 +6619,14 @@
    "duzina_kraka_m": 150,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.981452,
    "lat": 43.311319,
    "ulica": "AVNOJ-a",
@@ -6394,6 +6644,14 @@
    "duzina_kraka_m": 188,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 2,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 21.983146,
    "lat": 43.307459,
    "ulica": "Druga Nišavska",
@@ -6411,6 +6669,14 @@
    "duzina_kraka_m": 189,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 22.000874,
    "lat": 43.304281,
    "ulica": "Cara Konstantina",
@@ -6428,6 +6694,14 @@
    "duzina_kraka_m": 206,
    "stepenice": false,
    "prekid": false,
+   "fizicki": {
+    "stepenica": 0,
+    "rampe": [],
+    "prekida": 0,
+    "stanje": [],
+    "svetiljki": 0,
+    "podloga": null
+   },
    "lon": 22.009595,
    "lat": 43.301227,
    "ulica": "Carigradska",
@@ -6523,6 +6797,7 @@
    "stambene_kao_lts3": 12.0,
    "konzervativni": 10.9,
    "bez_pesackih_staza": 34.8,
+   "zona30_lts1": 27.3,
    "jednosmerne_ignorisane": 49.0,
    "jednosmernih_kolovoza": 1333
   }
@@ -6725,6 +7000,411 @@
    "kod": "Novosadska"
   }
  ],
+ "barijere_lts1": [
+  {
+   "tip": "potez",
+   "ulica": "Romanijska",
+   "hw": "residential",
+   "duzina_m": 69,
+   "lts": 2,
+   "kmh": 50,
+   "kmh_izvor": "pretpostavka",
+   "trake": 2,
+   "trake_izvor": "pretpostavka",
+   "pravilo": "T4: 50 km/h, 2 trake",
+   "mera": "smirivanje na 30 km/h",
+   "lon": 21.923547,
+   "lat": 43.320835,
+   "prikljucuje": 207,
+   "sam_prikljucuje": 207,
+   "deonica": "Delta - Lidl",
+   "km": 5.24,
+   "kod": "27. marta"
+  },
+  {
+   "tip": "prelaz",
+   "ulica": "Matejevački put",
+   "preko": [],
+   "lts": 2,
+   "kmh": 50,
+   "kmh_izvor": "RS:urban",
+   "trake": 4,
+   "bulevar": true,
+   "mera": "semafor",
+   "lon": 21.936852,
+   "lat": 43.334591,
+   "prikljucuje": 201,
+   "sam_prikljucuje": 201,
+   "deonica": "Delta - Lidl",
+   "km": 5.9,
+   "kod": "Bulevar Svetog Pantelejmona"
+  },
+  {
+   "tip": "potez",
+   "ulica": "Zorana Radosavljevića Čupe",
+   "hw": "residential",
+   "duzina_m": 4,
+   "lts": 2,
+   "kmh": 50,
+   "kmh_izvor": "pretpostavka",
+   "trake": 2,
+   "trake_izvor": "pretpostavka",
+   "pravilo": "T4: 50 km/h, 2 trake",
+   "mera": "smirivanje na 30 km/h",
+   "lon": 21.916209,
+   "lat": 43.327516,
+   "prikljucuje": 200,
+   "sam_prikljucuje": 200,
+   "deonica": "Delta - Lidl",
+   "km": 4.53,
+   "kod": "Ilije Birčanina"
+  },
+  {
+   "tip": "prelaz",
+   "ulica": "Bulevar dr Zorana Đinđića",
+   "preko": [],
+   "lts": 2,
+   "kmh": 50,
+   "kmh_izvor": "pretpostavka",
+   "trake": 4,
+   "bulevar": true,
+   "mera": "semafor",
+   "lon": 21.924701,
+   "lat": 43.312183,
+   "prikljucuje": 176,
+   "sam_prikljucuje": 176,
+   "deonica": "Delta - Lidl",
+   "km": 5.28,
+   "kod": "Dušana Trivunca"
+  },
+  {
+   "tip": "prelaz",
+   "ulica": "Knjaževačka",
+   "preko": [],
+   "lts": 2,
+   "kmh": 50,
+   "kmh_izvor": "pretpostavka",
+   "trake": 4,
+   "bulevar": false,
+   "mera": "semafor",
+   "lon": 21.915968,
+   "lat": 43.329256,
+   "prikljucuje": 144,
+   "sam_prikljucuje": 144,
+   "deonica": "Delta - Lidl",
+   "km": 4.51,
+   "kod": "Ilije Birčanina"
+  },
+  {
+   "tip": "potez",
+   "ulica": "Kneginje Ljubice",
+   "hw": "secondary",
+   "duzina_m": 82,
+   "lts": 4,
+   "kmh": 50,
+   "kmh_izvor": "RS:urban",
+   "trake": 6,
+   "trake_izvor": "tag",
+   "pravilo": "T4: 50 km/h, 6 traka",
+   "mera": "odvojena staza",
+   "lon": 21.89083,
+   "lat": 43.320971,
+   "prikljucuje": 106,
+   "sam_prikljucuje": 106,
+   "deonica": "Medoševac",
+   "km": 2.16,
+   "kod": "Kej Kola srpskih sestara"
+  },
+  {
+   "tip": "potez",
+   "ulica": "Strumska",
+   "hw": "residential",
+   "duzina_m": 79,
+   "lts": 2,
+   "kmh": 50,
+   "kmh_izvor": "RS:urban",
+   "trake": 1,
+   "trake_izvor": "tag",
+   "pravilo": "T4: 50 km/h, 1 traka",
+   "mera": "smirivanje na 30 km/h",
+   "lon": 21.889609,
+   "lat": 43.320834,
+   "prikljucuje": 104,
+   "sam_prikljucuje": 104,
+   "deonica": "Medoševac",
+   "km": 2.06,
+   "kod": "Kej Kola srpskih sestara"
+  },
+  {
+   "tip": "prelaz",
+   "ulica": "Bulevar Nemanjića",
+   "preko": [],
+   "lts": 2,
+   "kmh": 30,
+   "kmh_izvor": "znak",
+   "trake": 6,
+   "bulevar": true,
+   "mera": "semafor",
+   "lon": 21.909403,
+   "lat": 43.323841,
+   "prikljucuje": 89,
+   "sam_prikljucuje": 89,
+   "deonica": "Delta - Lidl",
+   "km": 3.93,
+   "kod": "Vojvode Mišića"
+  },
+  {
+   "tip": "prelaz",
+   "ulica": "Bulevar Nemanjića",
+   "preko": [],
+   "lts": 2,
+   "kmh": 30,
+   "kmh_izvor": "znak",
+   "trake": 6,
+   "bulevar": true,
+   "mera": "semafor",
+   "lon": 21.925329,
+   "lat": 43.31659,
+   "prikljucuje": 88,
+   "sam_prikljucuje": 88,
+   "deonica": "Delta - Lidl",
+   "km": 6.16,
+   "kod": "27. marta"
+  }
+ ],
+ "po_deonici_razlozi": [
+  {
+   "deonica": "Medoševac",
+   "stanovnika": 42136,
+   "lts2_pct": 14.0,
+   "obilazak_pct": 16.8,
+   "kontra_smeru_pct": 52.3,
+   "predug_pct": 6.3,
+   "ostrva_pct": 10.6,
+   "bez_ulice_pct": 0.1,
+   "mere": [
+    {
+     "tip": "potez",
+     "ulica": "Generala Milojka Lešjanina",
+     "mera": "smirivanje na 30 km/h",
+     "bulevar": false,
+     "duzina_m": 198,
+     "prikljucuje": 517,
+     "lon": 21.88586,
+     "lat": 43.319183,
+     "kod": "Drainčeva"
+    },
+    {
+     "tip": "potez",
+     "ulica": "Šumadijska",
+     "mera": "smirivanje na 30 km/h",
+     "bulevar": false,
+     "duzina_m": 31,
+     "prikljucuje": 336,
+     "lon": 21.88215,
+     "lat": 43.319844,
+     "kod": "Ivana Milutinovića"
+    },
+    {
+     "tip": "potez",
+     "ulica": "Kneginje Ljubice",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 82,
+     "prikljucuje": 212,
+     "lon": 21.89083,
+     "lat": 43.320971,
+     "kod": "Kej Kola srpskih sestara"
+    }
+   ]
+  },
+  {
+   "deonica": "Centar",
+   "stanovnika": 20474,
+   "lts2_pct": 42.2,
+   "obilazak_pct": 34.4,
+   "kontra_smeru_pct": 17.7,
+   "predug_pct": 0.0,
+   "ostrva_pct": 5.7,
+   "bez_ulice_pct": 0.0,
+   "mere": [
+    {
+     "tip": "potez",
+     "ulica": "Vojvode Gojka",
+     "mera": "smirivanje na 30 km/h",
+     "bulevar": false,
+     "duzina_m": 159,
+     "prikljucuje": 626,
+     "lon": 21.896505,
+     "lat": 43.312793,
+     "kod": "Čačanska"
+    },
+    {
+     "tip": "potez",
+     "ulica": null,
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 123,
+     "prikljucuje": 195,
+     "lon": 21.902872,
+     "lat": 43.326863,
+     "kod": "Heroja sa Paštrika"
+    },
+    {
+     "tip": "potez",
+     "ulica": "7. juli",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 80,
+     "prikljucuje": 110,
+     "lon": 21.905437,
+     "lat": 43.324859,
+     "kod": "Vojvode Tankosića"
+    }
+   ]
+  },
+  {
+   "deonica": "Delta - Lidl",
+   "stanovnika": 99178,
+   "lts2_pct": 44.5,
+   "obilazak_pct": 47.2,
+   "kontra_smeru_pct": 3.0,
+   "predug_pct": 0.0,
+   "ostrva_pct": 5.1,
+   "bez_ulice_pct": 0.2,
+   "mere": [
+    {
+     "tip": "potez",
+     "ulica": "Bulevar dr Zorana Đinđića",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 189,
+     "prikljucuje": 774,
+     "lon": 21.914603,
+     "lat": 43.316271,
+     "kod": "Velikotrnavska"
+    },
+    {
+     "tip": "potez",
+     "ulica": "Knjaževačka",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 30,
+     "prikljucuje": 326,
+     "lon": 21.921697,
+     "lat": 43.329388,
+     "kod": "Studenička"
+    },
+    {
+     "tip": "potez",
+     "ulica": "Knjaževačka",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 28,
+     "prikljucuje": 220,
+     "lon": 21.916036,
+     "lat": 43.329256,
+     "kod": "Ilije Birčanina"
+    }
+   ]
+  },
+  {
+   "deonica": "Brzi Brod",
+   "stanovnika": 13026,
+   "lts2_pct": 83.0,
+   "obilazak_pct": 11.4,
+   "kontra_smeru_pct": 0.2,
+   "predug_pct": 1.6,
+   "ostrva_pct": 1.6,
+   "bez_ulice_pct": 2.2,
+   "mere": [
+    {
+     "tip": "prelaz",
+     "ulica": "Bulevar Medijana",
+     "mera": "semafor ili ostrvo za prelaz",
+     "bulevar": true,
+     "duzina_m": null,
+     "prikljucuje": 2147,
+     "lon": 21.935242,
+     "lat": 43.310775,
+     "kod": "Bulevar Svetog cara Konstantina"
+    },
+    {
+     "tip": "prelaz",
+     "ulica": "Bulevar Medijana",
+     "mera": "semafor ili ostrvo za prelaz",
+     "bulevar": true,
+     "duzina_m": null,
+     "prikljucuje": 1070,
+     "lon": 21.936818,
+     "lat": 43.320515,
+     "kod": "Vizantijski bulevar"
+    },
+    {
+     "tip": "potez",
+     "ulica": "Branka Miljkovića",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 23,
+     "prikljucuje": 82,
+     "lon": 21.927863,
+     "lat": 43.31362,
+     "kod": "Bulevar Nemanjića"
+    }
+   ]
+  },
+  {
+   "deonica": "Niška Banja",
+   "stanovnika": 7517,
+   "lts2_pct": 38.0,
+   "obilazak_pct": 47.3,
+   "kontra_smeru_pct": 0.0,
+   "predug_pct": 7.9,
+   "ostrva_pct": 4.1,
+   "bez_ulice_pct": 2.7,
+   "mere": [
+    {
+     "tip": "potez",
+     "ulica": "Carigradska",
+     "mera": "smirivanje na 30 km/h",
+     "bulevar": false,
+     "duzina_m": 295,
+     "prikljucuje": 52,
+     "lon": 22.007244,
+     "lat": 43.301006,
+     "kod": "Koritnička"
+    },
+    {
+     "tip": "potez",
+     "ulica": null,
+     "mera": "smirivanje na 30 km/h",
+     "bulevar": false,
+     "duzina_m": 14,
+     "prikljucuje": 41,
+     "lon": 21.984745,
+     "lat": 43.307109,
+     "kod": "Druga Nišavska"
+    },
+    {
+     "tip": "potez",
+     "ulica": "Srpskih junaka",
+     "mera": "odvojena staza",
+     "bulevar": false,
+     "duzina_m": 50,
+     "prikljucuje": 38,
+     "lon": 21.999057,
+     "lat": 43.300106,
+     "kod": "Železnička"
+    }
+   ]
+  }
+ ],
+ "poreklo_km": {
+  "0": 124.9,
+  "1": 70.1,
+  "2": 36.7,
+  "3": 463.4
+ },
  "ostrva": [
   {
    "stanovnika": 1942,
@@ -6786,6 +7466,8 @@
   "povezano_lts2_pct": 39.7,
   "povezano_lts2_posle_top": 43.2,
   "povezano_lts1_pct": 7.8,
-  "top_prikljucuje": 6437
+  "top_prikljucuje": 6437,
+  "povezano_lts1_posle_top": 8.5,
+  "top_prikljucuje_lts1": 1315
  }
 }
